@@ -2,5 +2,9 @@
 
 Spieletipps von Spielern für Spieler, präsentiert von Shadiest ReapeR.
 
-- **Barotrauma Rezeptbuch** – alle Fabricator-Rezepte inkl. Mod-Rezepte, durchsuchbar
-- **Nova Patria Spielstand-Editor** – Denarii, Forschungspunkte und Lager im Spielstand ändern, läuft komplett im Browser
+- **Barotrauma Rezeptbuch**: alle Fabricator-Rezepte inkl. Mod-Rezepte, durchsuchbar
+- **Nova Patria Spielstand-Editor**: Denarii, Forschungspunkte und Lager im Spielstand ändern
+- **Crusader Kings 3 Eigenschaften**: alle Traits des Grundspiels mit Effekten, auf Deutsch
+- **Crusader Kings 3 Spielstand-Editor**: Gold, Prestige, Frömmigkeit, Fähigkeiten und Eigenschaften ändern
+
+Alle Werkzeuge laufen komplett im Browser, es wird nichts hochgeladen.

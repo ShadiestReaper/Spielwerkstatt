@@ -60,6 +60,39 @@ a.card:hover{border-color:var(--ink)}
 .back.light{color:#5fe0c0;position:relative}
 .fr{display:inline-flex;align-items:center;gap:8px}.fr svg{width:26px;height:26px}
 @media(prefers-reduced-motion:no-preference){.host svg{animation:bob 3.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+/* CK3 */
+.ck{--gold:light-dark(#9a6b12,#e0b458);--goldbg:light-dark(#f6ead0,#3a2a10);--wine:light-dark(#7a2418,#e07a62)}
+.ckhead{background:#2b0f0b;color:#f3e2bf;background-image:radial-gradient(circle at 85% 20%,#5a2018 0,transparent 55%)}
+.ckhead h1{color:#f3e2bf}.ckhead p{color:#d9c49a;margin:0;max-width:66ch}
+.back.gold{color:#e0b458}
+.cklinks{margin-top:16px!important}
+.btn.gold{display:inline-flex;align-items:center;text-decoration:none;background:#d9a441;border-color:#d9a441;color:#2b0f0b}
+.ckcon input[type=search]:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldbg)}
+.ckseg button[aria-pressed=true]{background:var(--goldbg);color:var(--gold)}
+.ckchips .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#1c1208)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.tc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.tc h3{margin:0;font:600 18px/1.2 "Chakra Petch",sans-serif;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tc h3 small{font:500 13px "IBM Plex Sans",sans-serif;color:var(--gold);white-space:nowrap}
+.tc p{margin:0;color:var(--mute);font-size:14px}
+.mods{display:flex;flex-wrap:wrap;gap:5px}
+.mods span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--goldbg);color:var(--ink)}
+.mods b{font-weight:600}
+.tmeta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.tmeta b{color:var(--ink);font-weight:600}
+.tc details{font-size:14px}
+.tc summary{cursor:pointer;color:var(--wine);font-weight:600;min-height:32px;display:flex;align-items:center}
+.tc details p,.tc details div{margin:6px 0 0}
+.lvl{border-left:3px solid var(--gold);padding-left:10px;margin-top:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 24px}
+.vgrid .frow{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+h4.sub{font:600 16px "Chakra Petch",sans-serif;margin:8px 0 0}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px;background:var(--bg)}
+.tchip button{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.tchip button:hover{background:var(--redbg);color:var(--red)}
+.tchip.mod{border-style:dashed}
+.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 /* Barotrauma */
 .baro{--bg2:light-dark(#eef4f3,#08181c);background:var(--bg2)}
 .bhead{background:light-dark(#0d2a2f,#04100f);color:#dcebe8;position:relative;overflow:hidden}
@@ -184,6 +217,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <rect x="34" y="34" width="572" height="332" rx="10" fill="#2a2a2a"/>
 <ellipse cx="320" cy="350" rx="270" ry="10" fill="#000" opacity=".35"/>
 <rect x="34" y="340" width="572" height="26" fill="url(#wood)"/>
+<g transform="translate(-6 68) scale(.8)">
 <a href="#barotrauma" aria-label="Barotrauma Rezeptbuch"><g class="cart">
 <rect x="70" y="110" width="150" height="230" rx="10" fill="#0d2a2f"/><rect x="70" y="110" width="150" height="230" rx="10" fill="url(#lt)"/>
 <rect x="84" y="130" width="122" height="120" rx="6" fill="#123a37"/>
@@ -198,9 +232,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="320" y="280" text-anchor="middle" fill="#fff" font-family="Chakra Petch,sans-serif" font-size="17" font-weight="600">NOVA PATRIA</text>
 <text x="320" y="302" text-anchor="middle" fill="#fde0d8" font-family="IBM Plex Sans,sans-serif" font-size="13">Save-Editor</text>
 <rect x="275" y="318" width="90" height="10" rx="3" fill="#8d2010"/></g></a>
-<g opacity=".55"><rect x="420" y="150" width="150" height="190" rx="10" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="8 7"/>
-<text x="495" y="245" text-anchor="middle" fill="#aaa" font-family="IBM Plex Sans,sans-serif" font-size="15">Nächstes Spiel</text>
-<text x="495" y="268" text-anchor="middle" fill="#888" font-family="Russo One,sans-serif" font-size="28">+</text></g>
+<a href="#ck3" aria-label="Crusader Kings 3: Eigenschaften und Spielstand-Editor"><g class="cart">
+<rect x="420" y="110" width="150" height="230" rx="10" fill="#4a1a14"/><rect x="420" y="110" width="150" height="230" rx="10" fill="url(#lt)"/>
+<rect x="434" y="130" width="122" height="120" rx="6" fill="#2b0f0b"/>
+<path d="M455 222 L455 172 L475 195 L495 160 L515 195 L535 172 L535 222 Z" fill="#d9a441"/><rect x="455" y="222" width="80" height="10" rx="2" fill="#b8862e"/>
+<circle cx="475" cy="208" r="5" fill="#a8261b"/><circle cx="495" cy="204" r="6" fill="#2f6fb0"/><circle cx="515" cy="208" r="5" fill="#a8261b"/>
+<text x="495" y="280" text-anchor="middle" fill="#f3e2bf" font-family="Chakra Petch,sans-serif" font-size="17" font-weight="600">CRUSADER KINGS</text>
+<text x="495" y="302" text-anchor="middle" fill="#d9a441" font-family="IBM Plex Sans,sans-serif" font-size="13">Traits &amp; Editor</text>
+<rect x="450" y="318" width="90" height="10" rx="3" fill="#2b0f0b"/></g></a>
+</g>
+<g opacity=".55"><rect x="470" y="160" width="120" height="180" rx="10" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="530" y="245" text-anchor="middle" fill="#aaa" font-family="IBM Plex Sans,sans-serif" font-size="14">Nächstes Spiel</text>
+<text x="530" y="268" text-anchor="middle" fill="#888" font-family="Russo One,sans-serif" font-size="28">+</text></g>
 </svg>
 </div>
 </div></div>
@@ -209,7 +252,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="cards">
 <a class="card" href="#barotrauma"><span class="pill live">Online</span><h3>Barotrauma Rezeptbuch</h3><p id="cardBaro">Alle Fabricator-Rezepte inklusive Mod-Rezepte, durchsuchbar nach Name und Zutaten.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#nova-patria"><span class="pill live">Online</span><h3>Nova Patria Spielstand-Editor</h3><p>Denarii, Forschungspunkte und Lager im Spielstand ändern, direkt im Browser und ohne dass deine Colony Goals verfallen.</p><span class="go">Öffnen →</span></a>
-<div class="card"><span class="pill plan">Geplant</span><h3>Weitere Guides</h3><p>Modlisten, Lade-Reihenfolgen und Absturz-Fixes für Crusader Kings 3, RimWorld und Kerbal Space Program.</p></div>
+<a class="card" href="#ck3"><span class="pill live">Online</span><h3>Crusader Kings 3: Eigenschaften</h3><p>Alle Eigenschaften (Traits) des Grundspiels mit ihren Effekten, Gegensätzen und Vererbung. Auf Deutsch, wie im Spiel.</p><span class="go">Öffnen →</span></a>
+<a class="card" href="#ck3-editor"><span class="pill live">Neu</span><h3>Crusader Kings 3: Spielstand-Editor</h3><p>Gold, Prestige, Frömmigkeit, Fähigkeiten und Eigenschaften deines Charakters ändern, direkt im Browser.</p><span class="go">Öffnen →</span></a>
+<div class="card"><span class="pill plan">Geplant</span><h3>Weitere Guides</h3><p>Modlisten, Lade-Reihenfolgen und Hilfen für RimWorld und Kerbal Space Program.</p></div>
 </div>
 </div></div>
 <div class="band" style="padding-top:0"><div class="wrap how">
@@ -291,6 +336,85 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 </div></div>
 </section>
+<section class="view ck" id="v-ck3">
+<div class="band ckhead"><div class="wrap">
+<a class="back gold" href="#start">← Alle Guides</a>
+<h1>Crusader Kings 3: Eigenschaften</h1>
+<p id="ckSub">Alle Eigenschaften des Grundspiels werden geladen …</p>
+<p class="cklinks"><a class="btn gold" href="#ck3-editor">Zum Spielstand-Editor →</a></p>
+</div></div>
+<div class="console ckcon">
+<div class="row">
+<input id="ckQ" type="search" placeholder="Suche, z. B. Genie, Tapfer oder Fruchtbarkeit" aria-label="Eigenschaften durchsuchen" autocomplete="off">
+<div class="seg ckseg" role="group" aria-label="Suchen in"><button id="ckInN" aria-pressed="true">Name</button><button id="ckInM" aria-pressed="false">Effekte</button></div>
+</div>
+<div class="chips ckchips" id="ckChips"></div>
+</div>
+<div class="rb">
+<p class="stat" id="ckStat"></p>
+<div id="ckOut" class="tgrid"></div>
+<p class="note">Werte aus den Spieldateien von Crusader Kings 3 (Grundspiel inklusive DLC-Inhalte, ohne Mods), Stand 3. Dezember 2026. „Gleiche Eigenschaft“ und „Gegensätzlich“ sind Meinungsboni zwischen Charakteren, die diese Eigenschaft bzw. ihr Gegenteil haben. Herrscher-Designer-Kosten in Punkten.</p>
+</div>
+</section>
+
+<section class="view ck" id="v-ck3-editor">
+<div class="band ckhead"><div class="wrap">
+<a class="back gold" href="#ck3">← Eigenschaften</a>
+<h1>Crusader Kings 3: Spielstand-Editor</h1>
+<p>Ändere Gold, Prestige, Frömmigkeit, Fähigkeiten, Alter und Eigenschaften deines Spielercharakters. Läuft komplett in deinem Browser, nichts wird hochgeladen. Funktioniert auch mit großen Spielständen.</p>
+</div></div>
+<div class="band"><div class="wrap ed">
+<div class="card">
+<h3><span>1</span>Spielstand öffnen</h3>
+<div id="ceDrop" class="drop" role="button" tabindex="0"><b>.ck3-Datei hierher ziehen</b> oder klicken zum Auswählen<br><small>Ordner: <code>Dokumente\Paradox Interactive\Crusader Kings III\save games</code></small></div>
+<input id="ceFile" type="file" accept=".ck3" hidden>
+<p id="ceLoadMsg" class="msg" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>Gut zu wissen</h3>
+<ul class="facts">
+<li><b>Sicherung zuerst.</b> Der Editor ändert dein Original nie, er erzeugt eine neue Datei. Eine Kopie vom save-games-Ordner schadet trotzdem nicht.</li>
+<li><b>Kein Ironman.</b> Ironman-Spielstände sind verschlüsselt gespeichert und lassen sich nicht bearbeiten.</li>
+<li><b>Fähigkeiten</b> sind die Grundwerte ohne Boni. Im Spiel kommen Eigenschaften, Erziehung und Co. noch dazu.</li>
+<li><b>Status: neu.</b> Bitte zuerst mit einem unwichtigen Spielstand ausprobieren.</li>
+</ul>
+</div>
+<div class="card locked" id="ceVals" style="grid-column:1/-1">
+<h3><span>2</span>Charakter</h3>
+<p class="hint" id="ceWho"></p>
+<div class="vgrid">
+<div class="frow"><label for="ceGold">Gold</label><input id="ceGold" type="number" step="1"></div>
+<div class="frow"><label for="cePrestige">Prestige</label><input id="cePrestige" type="number" step="1"></div>
+<div class="frow"><label for="cePiety">Frömmigkeit</label><input id="cePiety" type="number" step="1"></div>
+<div class="frow" id="ceInflRow"><label for="ceInfluence">Einfluss</label><input id="ceInfluence" type="number" step="1"></div>
+<div class="frow"><label for="ceHealth">Gesundheit</label><input id="ceHealth" type="number" step="0.1"></div>
+<div class="frow"><label for="ceBirth">Geburtsjahr</label><input id="ceBirth" type="number" step="1"></div>
+</div>
+<h4 class="sub">Fähigkeiten (Grundwerte)</h4>
+<div class="vgrid" id="ceSkills"></div>
+<div class="tools"><button class="btn" id="ceMax">Alle Fähigkeiten auf 30</button></div>
+</div>
+<div class="card locked" id="ceTraits" style="grid-column:1/-1">
+<h3><span>3</span>Eigenschaften</h3>
+<div class="tchips" id="ceTList"></div>
+<div class="tools">
+<input id="ceTAdd" list="ceTOpts" placeholder="Eigenschaft hinzufügen, z. B. Genie" aria-label="Eigenschaft hinzufügen" style="flex:1 1 260px">
+<datalist id="ceTOpts"></datalist>
+<button class="btn" id="ceTAddBtn">Hinzufügen</button>
+</div>
+<p id="ceTMsg" class="msg" aria-live="polite"></p>
+</div>
+<div class="card locked" id="ceSave" style="grid-column:1/-1">
+<h3><span>4</span>Speichern</h3>
+<div class="frow"><label for="ceName">Dateiname</label><input id="ceName" type="text" maxlength="80"></div>
+<div class="tools"><button class="btn main" id="ceDownload">Bearbeiteten Spielstand herunterladen</button></div>
+<div class="prog" id="ceProg" hidden><i id="ceBar"></i></div>
+<p class="hint" id="ceSaveHint">Die neue .ck3-Datei in den save-games-Ordner legen und im Spiel laden.</p>
+<p id="ceSaveMsg" class="msg" aria-live="polite"></p>
+</div>
+</div></div>
+</section>
+
 </main>
 
 <footer class="band"><div class="wrap"><span class="fr"><svg aria-hidden="true"><use href="#reaper"/></svg>Spielwerkstatt · präsentiert von Shadiest ReapeR</span><span>Zuletzt aktualisiert: 3. Dezember 2026</span></div></footer>
@@ -299,12 +423,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VIEWS=['start','barotrauma','nova-patria'];
+const VIEWS=['start','barotrauma','nova-patria','ck3','ck3-editor'];
 function route(){
  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='barotrauma')loadBaro();
+ if(v==='ck3'||v==='ck3-editor')window.ck3Load&&window.ck3Load();
  window.scrollTo({top:0});
 }
 window.addEventListener('hashchange',route);
@@ -423,6 +548,153 @@ $('edFile').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
 }
+</script>
+<script src="ck3save.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CORDER=['Persönlichkeit','Erziehung','Lebensstil','Angeboren','Körperlich','Gesundheit','Kindheit','Feldherr','Hofart','Ruhm & Ruf','Sonstige'];
+let T=null,byKey={},loading=false,st={q:'',inM:false,cat:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sw-ck3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sw-ck3',JSON.stringify(st))}catch(e){}};
+const modTxt=m=>m.map(x=>x[0]+' '+x[1]).join(' ');
+function card(t){
+ const mods=t.m.length?`<div class="mods">${t.m.map(([a,b])=>`<span>${esc(a)} <b>${esc(b)}</b></span>`).join('')}</div>`:'';
+ const meta=[];
+ if(t.o)meta.push(`Gegenteil: <b>${esc(t.o.join(', '))}</b>`);
+ if(t.gen)meta.push(`<b>Vererbbar</b>${t.b?` · ${esc(String(Math.round(t.b*1000)/10).replace('.',','))} % bei Geburt`:''}`);
+ if(t.ic)meta.push(`Vererbungschance <b>${esc(t.ic)} %</b>`);
+ if(t.so)meta.push(`Gleiche Eigenschaft <b>${t.so>0?'+':''}${esc(t.so)}</b>`);
+ if(t.oo)meta.push(`Gegensätzlich <b>${esc(t.oo)}</b>`);
+ if(t.rd!=null)meta.push(`Herrscher-Designer <b>${esc(t.rd)}</b>`);
+ if(t.age)meta.push(`ab <b>${esc(t.age)}</b> Jahren`);
+ if(t.inc)meta.push('<b>Regierungsunfähig</b>');
+ let more='';
+ if(t.tr){more+=t.tr.map(([n,lv])=>`<div>${n?`<b>${esc(n)}</b>`:''}${lv.map(([x,m])=>`<div class="lvl">ab ${esc(x)} Erfahrung<div class="mods">${m.map(([a,b])=>`<span>${esc(a)} <b>${esc(b)}</b></span>`).join('')}</div></div>`).join('')}</div>`).join('')}
+ if(t.cp){const pos=t.cp.filter(c=>c[1]>0),neg=t.cp.filter(c=>c[1]<0);
+  more+=(pos.length?`<p><b>Mögen:</b> ${esc(pos.map(c=>c[0]).join(', '))}</p>`:'')+(neg.length?`<p><b>Mögen nicht:</b> ${esc(neg.map(c=>c[0]).join(', '))}</p>`:'')}
+ return `<article class="tc"><h3>${esc(t.n)}<small>${esc(t.c)}</small></h3>${t.d?`<p>${esc(t.d)}</p>`:''}${mods}${meta.length?`<div class="tmeta">${meta.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${more?`<details><summary>${t.tr?'Stufen und Sympathien':'Sympathien'}</summary>${more}</details>`:''}</article>`;
+}
+function render(){
+ if(!T)return;
+ const q=st.q.toLowerCase();
+ const pool=T.filter(t=>!q||(st.inM?modTxt(t.m)+' '+(t.tr?t.tr.map(x=>x[1].map(y=>modTxt(y[1])).join(' ')).join(' '):''):t.n+' '+t.k).toLowerCase().includes(q));
+ const cnt={};pool.forEach(t=>cnt[t.c]=(cnt[t.c]||0)+1);
+ $('ckChips').innerHTML=[`<button class="chip" data-c="" aria-pressed="${!st.cat}">Alle<b>${pool.length}</b></button>`].concat(CORDER.filter(c=>cnt[c]).map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${st.cat===c}">${esc(c)}<b>${cnt[c]}</b></button>`)).join('');
+ const list=st.cat?pool.filter(t=>t.c===st.cat):pool;
+ $('ckStat').textContent=list.length+' von '+T.length+' Eigenschaften';
+ $('ckOut').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nichts gefunden. Probier einen anderen Begriff oder such in den Effekten.</p>';
+}
+function sync(){$('ckQ').value=st.q;$('ckInN').setAttribute('aria-pressed',!st.inM);$('ckInM').setAttribute('aria-pressed',st.inM);render();save()}
+window.ck3Load=()=>{
+ if(T||loading)return;loading=true;
+ fetch('ck3-traits.json').then(r=>r.json()).then(j=>{
+  T=j.sort((a,b)=>CORDER.indexOf(a.c)-CORDER.indexOf(b.c)||a.n.localeCompare(b.n,'de'));
+  T.forEach(t=>byKey[t.k]=t);
+  $('ckSub').textContent=`${T.length} Eigenschaften aus dem Grundspiel mit allen Effekten, Gegensätzen und Vererbung. Auf Deutsch, wie im Spiel.`;
+  sync(); if(S)fillTraitOpts();
+ }).catch(()=>{loading=false;$('ckSub').textContent='Die Daten konnten nicht geladen werden. Bitte Seite neu laden.'});
+};
+let tm;$('ckQ').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();render();save()},120)});
+$('ckInN').onclick=()=>{st.inM=false;sync()};$('ckInM').onclick=()=>{st.inM=true;sync()};
+$('ckChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;render();save()});
+
+/* ---------- Spielstand-Editor ---------- */
+const SK=['Diplomatie','Kriegsführung','Verwaltung','Ränkespiel','Bildung','Kampfgeschick'];
+let S=null,C=null,traits=[],dl=null,busy=false;
+try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{dl=d;hint()}).catch(()=>{})}catch(e){}
+function hint(){$('ceSaveHint').textContent=dl?'Du bekommst eine ZIP-Datei. Entpacken und die .ck3-Datei darin in den save-games-Ordner legen, dann im Spiel laden.':'Die neue .ck3-Datei in den save-games-Ordner legen und im Spiel laden.'}
+const tName=k=>byKey[k]?byKey[k].n:k;
+function lock(on){['ceVals','ceTraits','ceSave'].forEach(id=>$(id).classList.toggle('locked',on))}
+function fillTraitOpts(){
+ const seen=new Set();
+ $('ceTOpts').innerHTML=S.lookup.map(k=>{const n=tName(k);const v=n===k?k:`${n} (${k})`;if(seen.has(v))return'';seen.add(v);return `<option value="${esc(v)}">`}).join('');
+ renderTraits();
+}
+function renderTraits(){
+ $('ceTList').innerHTML=traits.length?traits.map((i,x)=>{const k=S.lookup[i]||('#'+i);return `<span class="tchip${byKey[k]?'':' mod'}" title="${esc(k)}">${esc(tName(k))}<button data-x="${x}" aria-label="${esc(tName(k))} entfernen">×</button></span>`}).join(''):'<p class="hint">Keine Eigenschaften.</p>';
+}
+$('ceTList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;traits.splice(+b.dataset.x,1);renderTraits();$('ceTMsg').textContent=''});
+function addTrait(){
+ const v=$('ceTAdd').value.trim(),msg=$('ceTMsg');msg.className='msg';
+ if(!v)return;
+ const m=v.match(/\(([a-z0-9_]+)\)$/);let key=m?m[1]:null;
+ if(!key){const lv=v.toLowerCase();key=S.lookup.find(k=>k===v)||S.lookup.find(k=>tName(k).toLowerCase()===lv)}
+ const i=key?S.lookup.indexOf(key):-1;
+ if(i<0){msg.className='msg bad';msg.textContent='Diese Eigenschaft gibt es in diesem Spielstand nicht.';return}
+ if(traits.includes(i)){msg.className='msg bad';msg.textContent='Hat der Charakter schon.';return}
+ traits.push(i);$('ceTAdd').value='';renderTraits();
+ const t=byKey[key],have=traits.map(x=>tName(S.lookup[x]));
+ const clash=t&&t.o?t.o.filter(o=>have.includes(o)):[];
+ const grp=t&&t.g?traits.filter(x=>x!==i&&byKey[S.lookup[x]]&&byKey[S.lookup[x]].g===t.g).map(x=>tName(S.lookup[x])):[];
+ if(clash.length||grp.length){msg.className='msg bad';msg.textContent='Achtung: '+tName(key)+' verträgt sich nicht mit '+[...clash,...grp].join(', ')+'. Am besten eine davon entfernen.'}
+ else{msg.className='msg ok';msg.textContent=tName(key)+' hinzugefügt.'}
+}
+$('ceTAddBtn').onclick=addTrait;$('ceTAdd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTrait()}});
+$('ceMax').onclick=()=>document.querySelectorAll('.ceSk').forEach(i=>i.value=30);
+async function load(f){
+ const msg=$('ceLoadMsg');msg.className='msg';msg.textContent='Lese Spielstand …';lock(true);
+ try{
+  window.ck3Load();
+  S=await CK3.open(f);
+  const blk=await CK3.read(S);C=CK3.parseChar(blk);
+  traits=C.traits.slice();
+  $('ceWho').textContent=`${C.first} · ${S.info.title} · ${S.info.date} · Version ${S.info.version}`;
+  const setv=(id,v)=>{$(id).value=v??'';$(id).disabled=v==null};
+  setv('ceGold',C.gold);setv('cePrestige',C.prestige);setv('cePiety',C.piety);setv('ceInfluence',C.influence);setv('ceHealth',C.health);
+  $('ceInflRow').hidden=C.influence==null;
+  $('ceBirth').value=C.birth.split('.')[0];
+  $('ceSkills').innerHTML=(C.skill||[]).map((v,i)=>`<div class="frow"><label for="ceSk${i}">${SK[i]||'Fähigkeit '+(i+1)}</label><input id="ceSk${i}" class="ceSk" type="number" min="0" max="100" step="1" value="${esc(v)}"></div>`).join('');
+  $('ceName').value=f.name.replace(/\.ck3$/i,'')+' (bearbeitet)';
+  if(T)fillTraitOpts();else renderTraits();
+  lock(false);
+  msg.className='msg ok';msg.textContent=`Geladen: ${C.first}, ${S.info.title} (${S.info.date}).`;
+ }catch(e){S=null;msg.className='msg bad';msg.textContent='Fehler: '+(e&&e.message||'Datei konnte nicht gelesen werden.')}
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function storeZip(name,blob){
+ let c=0xFFFFFFFF;const r=blob.stream().getReader();for(;;){const{value,done}=await r.read();if(done)break;for(let i=0;i<value.length;i++)c=CRC[(c^value[i])&255]^(c>>>8)}
+ const crc=(c^0xFFFFFFFF)>>>0,n=blob.size,fn=new TextEncoder().encode(name);
+ const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,n,true);lh.setUint32(22,n,true);lh.setUint16(26,fn.length,true);
+ const cd=new DataView(new ArrayBuffer(46));cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint32(16,crc,true);cd.setUint32(20,n,true);cd.setUint32(24,n,true);cd.setUint16(28,fn.length,true);
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,1,true);end.setUint16(10,1,true);end.setUint32(12,46+fn.length,true);end.setUint32(16,30+fn.length+n,true);
+ return new Blob([lh,fn,blob,cd,fn,end]);
+}
+$('ceDownload').onclick=async()=>{
+ if(!S||busy)return;const msg=$('ceSaveMsg');msg.className='msg';msg.textContent='Baue neuen Spielstand … das kann bei großen Spielständen etwas dauern.';
+ busy=true;$('ceDownload').disabled=true;$('ceProg').hidden=false;const bar=$('ceBar');bar.style.width='0';
+ try{
+  const n=id=>{const el=$(id);return el.disabled||el.value===''?null:+el.value};
+  const by=parseInt($('ceBirth').value,10),bp=C.birth.split('.');
+  const vals={gold:n('ceGold'),prestige:n('cePrestige'),piety:n('cePiety'),influence:n('ceInfluence'),health:n('ceHealth'),
+   skill:C.skill?[...document.querySelectorAll('.ceSk')].map(i=>Math.max(0,Math.round(+i.value||0))):null,
+   traits:traits,birth:by>0?[by,bp[1]||1,bp[2]||1].join('.'):null};
+  const total=S.gs.usize||1;
+  const blob=await CK3.build(S,vals,d=>{bar.style.width=Math.min(100,d/total*100)+'%'});
+  const name=(($('ceName').value||'bearbeitet').trim().replace(/[\\/:*?"<>|]/g,'_'))||'bearbeitet';
+  if(dl){
+   msg.textContent='Verpacke als ZIP …';
+   const z=await storeZip(name+'.ck3',blob);
+   try{await dl.save({filename:name+'.zip',data:z});msg.className='msg ok';msg.textContent=`Gespeichert: „${name}.zip“. Entpacken und „${name}.ck3“ in den save-games-Ordner legen.`}
+   catch(e){const c=e&&e.code;msg.className='msg bad';msg.textContent=c==='declined'?'Download abgebrochen.':c==='rate_limited'?'Kurz warten und nochmal klicken.':'Download hier nicht möglich. Öffne die Seite auf shadiestreaper.github.io/Spielwerkstatt.'}
+  }else{
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.ck3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+   msg.className='msg ok';msg.textContent=`Gespeichert als „${name}.ck3“. In den save-games-Ordner verschieben und im Spiel laden.`;
+  }
+ }catch(e){msg.className='msg bad';msg.textContent='Fehler: '+(e&&e.message||e)}
+ finally{busy=false;$('ceDownload').disabled=false;bar.style.width='100%'}
+};
+const drop=$('ceDrop');
+drop.onclick=()=>$('ceFile').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('ceFile').click()}};
+$('ceFile').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
+if(location.hash==='#ck3'||location.hash==='#ck3-editor')window.ck3Load();
+}
+
 </script>
 </body>
 </html>
