@@ -131,6 +131,16 @@ mark{background:var(--mintbg);color:var(--mint);border-radius:3px;padding:0 2px}
 .more{display:block;margin:24px auto 0;font:inherit;font-weight:600;padding:10px 20px;min-height:44px;border-radius:10px;border:1.5px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 .note{font-size:14px;color:var(--mute);margin-top:30px;max-width:80ch}
+/* Barotrauma Talente */
+.btgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.btc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.btc h3{margin:0;font:600 18px/1.25 "Chakra Petch",sans-serif}
+.btc p{margin:0;color:var(--mute);font-size:14px}
+.btc .tags{margin:0}
+.btc .t{white-space:normal;overflow-wrap:anywhere}
+.btc .btt{font-size:13px;color:var(--mute)}
+.btc .btt b{color:var(--ink);font-weight:600}
+.btc code{font-size:12px;color:var(--mute);background:transparent;padding:0}
 /* Barotrauma Editor */
 .bed .card{border-color:light-dark(#cfe0dc,#1d3a3c)}
 .bed input:not([type=file]):not([type=checkbox]):focus,.bed select:focus{border-color:var(--mint);box-shadow:0 0 0 3px var(--mintbg)}
@@ -299,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="band" style="padding-top:0"><div class="wrap">
 <h2>Was es gibt</h2>
 <div class="cards">
-<a class="card" href="#barotrauma"><span class="pill live">Online</span><h3>Barotrauma Rezeptbuch</h3><p id="cardBaro">Alle Fabricator-Rezepte inklusive Mod-Rezepte, durchsuchbar nach Name und Zutaten.</p><span class="go">Öffnen →</span></a>
+<a class="card" href="#barotrauma"><span class="pill live">Online</span><h3>Barotrauma Rezeptbuch &amp; Talente</h3><p id="cardBaro">Alle Fabricator-Rezepte und Talente inklusive Mods, durchsuchbar nach Name, Zutaten und Wirkung.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#baro-editor"><span class="pill live">Neu</span><h3>Barotrauma Spielstand-Editor</h3><p>Geld, Fraktionsruf, Kampagnen-Einstellungen, Crew-Skills, Erfahrung und Talente ändern. Einzel- und Mehrspieler.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#nova-patria"><span class="pill live">Online</span><h3>Nova Patria Spielstand-Editor</h3><p>Denarii, Forschungspunkte und Lager im Spielstand ändern, direkt im Browser und ohne dass deine Colony Goals verfallen.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#ck3"><span class="pill live">Online</span><h3>Crusader Kings 3: Eigenschaften</h3><p>Alle Eigenschaften (Traits) des Grundspiels mit ihren Effekten, Gegensätzen und Vererbung. Auf Deutsch, wie im Spiel.</p><span class="go">Öffnen →</span></a>
@@ -320,7 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#5fe0c0"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55" stroke-opacity=".7"/><circle cx="100" cy="100" r="80" stroke-opacity=".45"/><path d="M100 100 L170 60" stroke-width="2"/></g><circle cx="138" cy="72" r="4" fill="#e58a5c"/></svg>
 <h1 style="font-family:'Chakra Petch',sans-serif;font-weight:600">Barotrauma Rezeptbuch</h1>
 <p id="sub">Rezepte werden geladen …</p>
-<p class="cklinks" style="position:relative"><a class="btn mint" href="#baro-editor">Zum Spielstand-Editor →</a></p>
+<p class="cklinks" style="position:relative;display:flex;flex-wrap:wrap;gap:8px"><a class="btn mint" href="#baro-talente">Talente →</a><a class="btn mint" href="#baro-editor">Spielstand-Editor →</a></p>
 </div></div>
 <div class="console">
 <div class="row">
@@ -334,6 +344,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p class="stat" id="stat"></p>
 <div id="out"></div>
 <p class="note">Legende: <span class="t out">→ 6 Stück</span> so viele kommen pro Herstellung raus · <span class="t bp">Bauplan</span> braucht Bauplan oder Talent · <span class="t mod">Modname</span> neu durch diese Mod · <span class="t mod">geändert: Mod</span> Grundspiel-Rezept, das eine Mod verändert hat. Bei „A / B / C“ reicht eins davon. Erze und Pflanzen zeigen, was der Deconstructor daraus macht. Namen auf Englisch, wie im Spiel. Stand: 2. Dezember 2026, Modliste unserer Kampagne (Modlist_26).</p>
+</div>
+</section>
+
+<section class="view baro" id="v-baro-talente">
+<div class="band bhead"><div class="wrap">
+<a class="back light" href="#barotrauma">← Rezeptbuch</a>
+<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#5fe0c0"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55" stroke-opacity=".7"/><circle cx="100" cy="100" r="80" stroke-opacity=".45"/><path d="M100 100 L170 60" stroke-width="2"/></g><circle cx="138" cy="72" r="4" fill="#e58a5c"/></svg>
+<h1 style="font-family:'Chakra Petch',sans-serif;font-weight:600">Barotrauma Talente</h1>
+<p id="btSub">Talente werden geladen …</p>
+<p class="cklinks" style="position:relative"><a class="btn mint" href="#baro-editor">Talente im Spielstand vergeben →</a></p>
+</div></div>
+<div class="console">
+<div class="row">
+<input id="btQ" type="search" placeholder="Suche, z. B. Wunderkind, Revolver oder Husk" aria-label="Talente durchsuchen" autocomplete="off">
+<div class="seg" role="group" aria-label="Suchen in"><button id="btInN" aria-pressed="true">Name</button><button id="btInD" aria-pressed="false">Wirkung</button></div>
+<div class="seg" role="group" aria-label="Quelle"><button data-bsrc="all" aria-pressed="true">Alle</button><button data-bsrc="van" aria-pressed="false">Grundspiel</button><button data-bsrc="mod" aria-pressed="false">Mods</button></div>
+</div>
+<div class="chips" id="btChips"></div>
+</div>
+<div class="rb">
+<p class="stat" id="btStat"></p>
+<div id="btOut" class="btgrid"></div>
+<button class="more" id="btMore" hidden></button>
+<p class="note">Legende: <span class="t mod">Modname</span> Talent kommt neu durch diese Mod · <span class="t mod">geändert: Mod</span> Talent aus dem Grundspiel, das eine Mod verändert hat. Unter „Talentbaum“ steht, in welchem Baum und für welche Berufe es wählbar ist. Durch „Parallel Unlock“ stehen die Spezialisierungen aller Grundberufe jedem Grundberuf offen. „Ohne Talentbaum“ sind Talente, die man nur über Gegenstände, Ereignisse oder andere Talente bekommt. Namen und Texte auf Deutsch, wo das Spiel oder die Mod eine Übersetzung mitbringt, sonst auf Englisch. NPC-Berufe (z. B. aus Abnormalities) sind ausgeblendet. Stand: 3. Dezember 2026, Modliste unserer Kampagne (Modlist_26).</p>
 </div>
 </section>
 
@@ -529,13 +563,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VIEWS=['start','barotrauma','baro-editor','nova-patria','ck3','ck3-editor'];
+const VIEWS=['start','barotrauma','baro-talente','baro-editor','nova-patria','ck3','ck3-editor'];
 function route(){
  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='barotrauma')loadBaro();
  if(v==='baro-editor')window.baroEdLoad&&window.baroEdLoad();
+ if(v==='baro-talente')window.baroTalLoad&&window.baroTalLoad();
  if(v==='ck3'||v==='ck3-editor')window.ck3Load&&window.ck3Load();
  window.scrollTo({top:0});
 }
@@ -654,6 +689,50 @@ $('edFile').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,loading=false,limit=120,st={q:'',inD:false,src:'all',job:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sw-barot')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sw-barot',JSON.stringify(st))}catch(e){}};
+const NOTREE='Ohne Talentbaum';
+const hl=(t,q)=>{const e=esc(t);if(!q)return e;const i=t.toLowerCase().indexOf(q);if(i<0)return e;return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+const jobsOf=x=>x.j.length?x.j:[NOTREE];
+function match(x){
+ if(st.src==='van'&&x.m&&!x.ch)return false;
+ if(st.src==='mod'&&!x.m)return false;
+ if(!st.q)return true;const q=st.q.toLowerCase();
+ return st.inD?x.d.toLowerCase().includes(q):(x.n.toLowerCase().includes(q)||x.k.includes(q));
+}
+function render(){
+ if(!D)return;const q=st.q.toLowerCase();
+ const pool=D.filter(match);const cnt={};pool.forEach(x=>jobsOf(x).forEach(j=>cnt[j]=(cnt[j]||0)+1));
+ const order=Object.keys(cnt).sort((a,b)=>(a===NOTREE)-(b===NOTREE)||cnt[b]-cnt[a]||a.localeCompare(b,'de'));
+ if(st.job&&!cnt[st.job])st.job='';
+ $('btChips').innerHTML=[`<button class="chip" data-j="" aria-pressed="${!st.job}">Alle Berufe<b>${pool.length}</b></button>`].concat(order.map(j=>`<button class="chip" data-j="${esc(j)}" aria-pressed="${st.job===j}">${esc(j)}<b>${cnt[j]}</b></button>`)).join('');
+ const list=st.job?pool.filter(x=>jobsOf(x).includes(st.job)):pool;
+ $('btStat').textContent=list.length+' von '+D.length+' Talenten';
+ $('btOut').innerHTML=list.length?list.slice(0,limit).map(x=>`<article class="btc"><h3>${st.inD?esc(x.n):hl(x.n,q)}</h3>${x.m?`<span class="tags"><span class="t mod">${x.ch?'geändert: ':''}${esc(x.m)}</span></span>`:''}${x.d?`<p>${st.inD?hl(x.d,q):esc(x.d)}</p>`:''}<div class="btt">${x.t.length?'<b>Talentbaum:</b> '+esc(x.t.join(' · ')):'<b>Ohne Talentbaum</b>'} · <code>${esc(x.k)}</code></div></article>`).join(''):'<p class="empty">Nichts gefunden. Probier den englischen Namen oder suche in der Wirkung.</p>';
+ const more=list.length-limit;$('btMore').hidden=more<=0;if(more>0)$('btMore').textContent=`Weitere ${Math.min(120,more)} von ${more} anzeigen`;
+}
+function sync(){$('btQ').value=st.q;$('btInN').setAttribute('aria-pressed',!st.inD);$('btInD').setAttribute('aria-pressed',st.inD);
+ document.querySelectorAll('[data-bsrc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bsrc===st.src));limit=120;render();save()}
+window.baroTalLoad=()=>{
+ if(D||loading)return;loading=true;
+ fetch('baro-talentliste.json').then(r=>r.json()).then(j=>{D=j;
+  const mods=new Set(D.filter(x=>x.m).map(x=>x.m)).size;
+  $('btSub').textContent=`${D.length} Talente aus dem Grundspiel und ${mods} Mods unserer Kampagne, mit Wirkung und Talentbaum. Suche nach Name oder Wirkung.`;sync();
+ }).catch(()=>{loading=false;$('btSub').textContent='Die Talentdaten konnten nicht geladen werden. Bitte Seite neu laden.'});
+};
+let tm;$('btQ').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();limit=120;render();save()},120)});
+$('btInN').onclick=()=>{st.inD=false;sync()};$('btInD').onclick=()=>{st.inD=true;sync()};
+document.querySelectorAll('[data-bsrc]').forEach(b=>b.onclick=()=>{st.src=b.dataset.bsrc;sync()});
+$('btChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.job=b.dataset.j;limit=120;render();save()});
+$('btMore').onclick=()=>{limit+=120;render()};
+if(location.hash==='#baro-talente')window.baroTalLoad();
 }
 </script>
 <script src="baroeditor.js"></script>
