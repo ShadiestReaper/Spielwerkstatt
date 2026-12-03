@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spielwerkstatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kumpelhaft und praktisch, eine Tippsammlung von Spielern für Spieler
+   IDEA: ein Regal voller Spielmodule, jedes Modul öffnet seinen Guide
+   PICTURE: das Modulregal als große Szene auf der Startseite; in den Guides das Werkzeug selbst
+   COLOUR and TYPE: Tinte und Papier, Signalrot als Akzent; Barotrauma behält sein Tiefsee-Türkis; Russo One + IBM Plex Sans
+   LAYOUT: feste Leiste oben, Hash-Ansichten Start / Barotrauma / Nova Patria, Footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#121212);--panel:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#efece5);--mute:light-dark(#5d5a54,#a8a39a);
+--line:light-dark(#dcd6ca,#2e2e2e);--red:light-dark(#d93a24,#ff6a4f);--redbg:light-dark(#fbe3dd,#3a1d17);
+--mint:light-dark(#0b8f73,#5fe0c0);--mintbg:light-dark(#dff5ef,#123a37);--rust:light-dark(#b04f25,#e58a5c);--rustbg:light-dark(#fbe9df,#3a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:10;background:#141414;color:#efece5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.logo{font:400 20px "Russo One",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--red);display:inline-grid;place-items:center;font-style:normal;font-size:15px;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center;color:#cfcac0}
+nav a[aria-current=page]{background:#2c2c2c;color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,52px)/1.05 "Russo One",sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:400 26px/1.1 "Russo One",sans-serif;margin:0 0 10px}
+.lead{font-size:17px;max-width:62ch;color:var(--mute);margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.shelf{position:relative;width:100%;aspect-ratio:16/10}
+.shelf svg{position:absolute;inset:0;width:100%;height:100%}
+.shelf a{cursor:pointer}.shelf a:hover .cart,.shelf a:focus-visible .cart{transform:translateY(-14px)}
+.cart{transition:transform .25s ease}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+a.card:hover{border-color:var(--ink)}
+.card h3{font:600 20px/1.2 "Chakra Petch",sans-serif;margin:0}
+.card p{margin:0;color:var(--mute)}
+.pill{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.pill.live{background:var(--mintbg);color:var(--mint)}.pill.soon{background:var(--redbg);color:var(--red)}.pill.plan{background:var(--line);color:var(--mute)}
+.go{margin-top:auto;font-weight:600;color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:2px solid var(--ink);padding-top:22px}
+.how b{display:block;font-family:"Chakra Petch",sans-serif;font-size:18px;margin-bottom:4px}
+.how p{margin:0;color:var(--mute)}
+.lava{width:34px;height:34px;flex:none}
+.intro{display:flex;flex-direction:column}
+.host{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.host svg{width:clamp(110px,14vw,150px);aspect-ratio:560/570;flex:none;filter:drop-shadow(0 10px 14px #0005)}
+.bubble{position:relative;background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin:0 0 30px;max-width:30ch;font-size:16px}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:16px;width:18px;height:18px;background:var(--panel);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.bubble b{color:var(--red)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--red);margin-bottom:6px}
+.back.light{color:#5fe0c0;position:relative}
+.fr{display:inline-flex;align-items:center;gap:8px}.fr svg{width:26px;height:26px}
+@media(prefers-reduced-motion:no-preference){.host svg{animation:bob 3.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+/* Barotrauma */
+.baro{--bg2:light-dark(#eef4f3,#08181c);background:var(--bg2)}
+.bhead{background:light-dark(#0d2a2f,#04100f);color:#dcebe8;position:relative;overflow:hidden}
+.bhead p{color:#9fc2bd;margin:0;max-width:64ch}
+.bhead svg{position:absolute;right:-40px;top:-60px;width:340px;height:340px;opacity:.35;pointer-events:none}
+.console{position:sticky;top:54px;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);box-shadow:0 6px 18px -12px #0006}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1240px;margin:0 auto}
+input[type=search]{flex:1 1 300px;font:inherit;font-size:16px;padding:11px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=search]:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--mintbg)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--mute);padding:0 12px;min-height:41px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mintbg);color:var(--mint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-width:1240px;margin:10px auto 0}
+.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chip b{font-weight:500;color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:light-dark(#fff,#04100f)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.8}
+.rb{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 50px}
+.stat{color:var(--mute);font-size:14px;margin:0 0 6px}
+.rb h2{font:600 22px/1.1 "Chakra Petch",sans-serif;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--mint);display:flex;justify-content:space-between;gap:12px}
+.rb h2 small{font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.rb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));column-gap:28px}
+.rb li{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.n{font-weight:600}.r{opacity:.86}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.t{font-size:13px;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.t.out{background:var(--mintbg);color:var(--mint)}.t.bp{background:light-dark(#eef0f5,#1b2a3a);color:var(--mute)}.t.mod{background:var(--rustbg);color:var(--rust)}
+mark{background:var(--mintbg);color:var(--mint);border-radius:3px;padding:0 2px}
+.more{display:block;margin:24px auto 0;font:inherit;font-weight:600;padding:10px 20px;min-height:44px;border-radius:10px;border:1.5px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+.note{font-size:14px;color:var(--mute);margin-top:30px;max-width:80ch}
+/* Nova Patria */
+.np{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Russo One",sans-serif}
+.box{background:var(--panel);border:1px dashed var(--red);border-radius:14px;padding:22px}
+.box p{margin:6px 0 0;color:var(--mute)}
+.meta{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.meta a{color:var(--red);font-weight:600}
+.facts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}
+.facts li{color:var(--mute);font-size:15px}.facts b{color:var(--ink)}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.ed .card{gap:10px}
+.ed h3 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:400 14px "Russo One",sans-serif;margin-right:8px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;color:var(--mute);background:var(--bg)}
+.drop:hover,.drop.hover{border-color:var(--red);color:var(--ink)}
+.drop code,.hint code{font-size:13px;background:var(--line);padding:1px 6px;border-radius:4px;word-break:break-all}
+.frow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 12px;align-items:center}
+.frow small{grid-column:2;color:var(--mute)}
+.ed input:not([type=file]),.ed select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;width:100%}
+.ed input:focus,.ed select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{border-color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.blds{display:grid;gap:14px}
+.bld h4{margin:0 0 6px;font:600 16px "Chakra Petch",sans-serif;display:flex;justify-content:space-between;gap:8px}
+.bld h4 small{font:400 13px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px}
+.slot select,.slot input{font-size:14px!important;padding:6px!important;min-height:36px!important}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.msg{font-size:14px;margin:0;min-height:1.2em}.msg.ok{color:var(--mint)}.msg.bad{color:var(--red)}
+.locked{opacity:.45;pointer-events:none}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:800px){.hero,.np{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.seg button{padding:0 9px;font-size:13px}.bhead svg{width:220px;height:220px}nav a{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.cart{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="rglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ED2939" stop-opacity=".7"/><stop offset="100%" stop-color="#ED2939" stop-opacity="0"/></radialGradient>
+<symbol id="reaper" viewBox="40 30 560 570">
+<line x1="458" y1="592" x2="396" y2="70" stroke="#5A4636" stroke-width="14" stroke-linecap="round"/>
+<path d="M392,80 C440,38 522,48 578,112 C522,94 466,98 404,122 Z" fill="#C9CDD6"/>
+<path d="M404,122 C466,98 522,94 578,112" fill="none" stroke="#ED2939" stroke-width="3" stroke-linecap="round"/>
+<path d="M70,600 C90,480 170,410 300,410 C430,410 510,480 530,600 Z" fill="#23202B"/>
+<path d="M210,600 C220,520 250,470 272,442" fill="none" stroke="#16141C" stroke-width="6" stroke-linecap="round"/>
+<path d="M390,600 C380,520 350,470 328,442" fill="none" stroke="#16141C" stroke-width="6" stroke-linecap="round"/>
+<path d="M300,58 C215,58 150,140 145,250 C140,345 170,420 215,462 L385,462 C430,420 460,345 455,250 C450,140 385,58 300,58 Z" fill="#2C2836"/>
+<path d="M188,132 C168,172 158,222 160,272" fill="none" stroke="#3A3546" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="300" cy="292" rx="118" ry="138" fill="#1B1822"/>
+<ellipse cx="300" cy="294" rx="104" ry="124" fill="#07060A"/>
+<ellipse cx="300" cy="330" rx="96" ry="96" fill="url(#rglow)" opacity=".35"/>
+<path d="M300,178 C250,178 222,215 222,262 C222,292 232,312 248,326 L352,326 C368,312 378,292 378,262 C378,215 350,178 300,178 Z" fill="#ECE5D3"/>
+<ellipse cx="262" cy="258" rx="24" ry="20" fill="#07060A"/><ellipse cx="338" cy="258" rx="24" ry="20" fill="#07060A"/>
+<path d="M300,296 L291,312 C296,316 304,316 309,312 Z" fill="#2A2530"/>
+<rect x="264" y="322" width="72" height="16" rx="3" fill="#ECE5D3"/>
+<path d="M256,338 C258,368 278,382 300,382 C322,382 342,368 344,338 Z" fill="#E2DAC5"/>
+<path d="M282,322 L282,350 M300,322 L300,350 M318,322 L318,350 M264,338 L336,338" fill="none" stroke="#9C947F" stroke-width="2" stroke-linecap="round"/>
+<path d="M220,244 L380,244" fill="none" stroke="#0E0E12" stroke-width="8" stroke-linecap="round"/>
+<path d="M226,244 L292,244 C294,264 284,282 260,283 C238,284 228,268 226,244 Z" fill="#0E0E12" stroke="#ED2939" stroke-width="2" stroke-opacity=".55"/>
+<path d="M308,244 L374,244 C372,268 362,284 340,283 C316,282 306,264 308,244 Z" fill="#0E0E12" stroke="#ED2939" stroke-width="2" stroke-opacity=".55"/>
+<path d="M240,251 L256,251 L244,272 L234,268 Z" fill="#fff" opacity=".22"/><path d="M322,251 L338,251 L326,272 L316,268 Z" fill="#fff" opacity=".22"/>
+<path d="M270,440 L300,488 L330,440" fill="none" stroke="#9A9AA5" stroke-width="3" stroke-dasharray="3 3"/>
+<g transform="rotate(10 306 512)"><rect x="288" y="486" width="38" height="54" rx="9" fill="#8E929C"/></g>
+<g transform="rotate(-6 300 510)"><rect x="281" y="482" width="38" height="56" rx="9" fill="#B9BCC4"/><circle cx="300" cy="490" r="3" fill="#6E727C"/>
+<rect x="287" y="498" width="26" height="5" fill="#ED2939"/><rect x="287" y="503" width="26" height="5" fill="#fff"/><rect x="287" y="508" width="26" height="5" fill="#ED2939"/>
+<text x="300" y="530" font="700 13px monospace" font-family="monospace" font-weight="700" font-size="13" fill="#2A2530" text-anchor="middle">SR</text></g>
+</symbol></defs></svg>
+<header class="bar">
+<a class="logo" href="#start"><svg class="lava" aria-hidden="true"><use href="#reaper"/></svg>Spielwerkstatt</a>
+</header>
+
+<main>
+<section class="view" id="v-start">
+<div class="band"><div class="wrap hero">
+<div class="intro">
+<div class="host"><svg role="img" aria-label="Shadiest ReapeR, unser VTuber-Avatar"><use href="#reaper"/></svg>
+<p class="bubble">Yo! Ich bin <b>Shadiest ReapeR</b>. Such dir unten ein Spiel aus.</p></div>
+<h1>Tipps, Listen und Fixes, die wir selbst gebraucht haben</h1>
+<p class="lead">Hier landet alles, was wir beim Zocken und Modden herausgefunden haben: Nachschlagewerke, Save-Änderungen und Anleitungen. Kostenlos und für alle.</p>
+</div>
+<div class="shelf" aria-label="Spieleregal">
+<svg viewBox="0 0 640 400" role="img" aria-label="Regal mit Spielmodulen">
+<defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#5e3a1f"/></linearGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="20" y="20" width="600" height="360" rx="16" fill="#1f1f1f"/>
+<rect x="34" y="34" width="572" height="332" rx="10" fill="#2a2a2a"/>
+<ellipse cx="320" cy="350" rx="270" ry="10" fill="#000" opacity=".35"/>
+<rect x="34" y="340" width="572" height="26" fill="url(#wood)"/>
+<a href="#barotrauma" aria-label="Barotrauma Rezeptbuch"><g class="cart">
+<rect x="70" y="110" width="150" height="230" rx="10" fill="#0d2a2f"/><rect x="70" y="110" width="150" height="230" rx="10" fill="url(#lt)"/>
+<rect x="84" y="130" width="122" height="120" rx="6" fill="#123a37"/>
+<g fill="none" stroke="#5fe0c0"><circle cx="145" cy="190" r="18"/><circle cx="145" cy="190" r="34" stroke-opacity=".6"/><path d="M145 190 L182 168" stroke-width="2"/></g><circle cx="168" cy="174" r="4" fill="#e58a5c"/>
+<text x="145" y="280" text-anchor="middle" fill="#dcebe8" font-family="Chakra Petch,sans-serif" font-size="17" font-weight="600">BAROTRAUMA</text>
+<text x="145" y="302" text-anchor="middle" fill="#5fe0c0" font-family="IBM Plex Sans,sans-serif" font-size="13">Rezeptbuch</text>
+<rect x="100" y="318" width="90" height="10" rx="3" fill="#081a1d"/></g></a>
+<a href="#nova-patria" aria-label="Nova Patria Spielstand-Editor"><g class="cart">
+<rect x="245" y="110" width="150" height="230" rx="10" fill="#d93a24"/><rect x="245" y="110" width="150" height="230" rx="10" fill="url(#lt)"/>
+<rect x="259" y="130" width="122" height="120" rx="6" fill="#a82814"/>
+<path d="M285 225 L320 150 L355 225 Z" fill="#f4f1ea"/><rect x="300" y="200" width="40" height="25" fill="#a82814"/><circle cx="320" cy="180" r="7" fill="#a82814"/>
+<text x="320" y="280" text-anchor="middle" fill="#fff" font-family="Chakra Petch,sans-serif" font-size="17" font-weight="600">NOVA PATRIA</text>
+<text x="320" y="302" text-anchor="middle" fill="#fde0d8" font-family="IBM Plex Sans,sans-serif" font-size="13">Save-Editor</text>
+<rect x="275" y="318" width="90" height="10" rx="3" fill="#8d2010"/></g></a>
+<g opacity=".55"><rect x="420" y="150" width="150" height="190" rx="10" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="495" y="245" text-anchor="middle" fill="#aaa" font-family="IBM Plex Sans,sans-serif" font-size="15">Nächstes Spiel</text>
+<text x="495" y="268" text-anchor="middle" fill="#888" font-family="Russo One,sans-serif" font-size="28">+</text></g>
+</svg>
+</div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Was es gibt</h2>
+<div class="cards">
+<a class="card" href="#barotrauma"><span class="pill live">Online</span><h3>Barotrauma Rezeptbuch</h3><p id="cardBaro">Alle Fabricator-Rezepte inklusive Mod-Rezepte, durchsuchbar nach Name und Zutaten.</p><span class="go">Öffnen →</span></a>
+<a class="card" href="#nova-patria"><span class="pill live">Online</span><h3>Nova Patria Spielstand-Editor</h3><p>Denarii, Forschungspunkte und Lager im Spielstand ändern, direkt im Browser und ohne dass deine Colony Goals verfallen.</p><span class="go">Öffnen →</span></a>
+<div class="card"><span class="pill plan">Geplant</span><h3>Weitere Guides</h3><p>Modlisten, Lade-Reihenfolgen und Absturz-Fixes für Crusader Kings 3, RimWorld und Kerbal Space Program.</p></div>
+</div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap how">
+<div><b>Selbst getestet</b><p>Alles hier haben wir in unseren eigenen Spielständen ausprobiert.</p></div>
+<div><b>Immer aktuell</b><p>Neue Spielversionen oder Mods? Die Seite wird regelmäßig aufgefrischt, das Datum steht jeweils dabei.</p></div>
+<div><b>Auf eigene Gefahr</b><p>Vor jeder Save-Änderung eine Sicherungskopie anlegen. Dann kann nichts schiefgehen.</p></div>
+</div></div>
+</section>
+
+<section class="view baro" id="v-barotrauma">
+<div class="band bhead"><div class="wrap">
+<a class="back light" href="#start">← Alle Guides</a>
+<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#5fe0c0"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55" stroke-opacity=".7"/><circle cx="100" cy="100" r="80" stroke-opacity=".45"/><path d="M100 100 L170 60" stroke-width="2"/></g><circle cx="138" cy="72" r="4" fill="#e58a5c"/></svg>
+<h1 style="font-family:'Chakra Petch',sans-serif;font-weight:600">Barotrauma Rezeptbuch</h1>
+<p id="sub">Rezepte werden geladen …</p>
+</div></div>
+<div class="console">
+<div class="row">
+<input id="q" type="search" placeholder="Suche, z. B. Steel Bar oder Revolver" aria-label="Rezepte durchsuchen" autocomplete="off">
+<div class="seg" role="group" aria-label="Suchen in"><button id="inN" aria-pressed="true">Name</button><button id="inR" aria-pressed="false">Zutaten</button></div>
+<div class="seg" role="group" aria-label="Quelle"><button data-src="all" aria-pressed="true">Alle</button><button data-src="van" aria-pressed="false">Grundspiel</button><button data-src="mod" aria-pressed="false">Mods</button></div>
+</div>
+<div class="chips" id="chips"></div>
+</div>
+<div class="rb">
+<p class="stat" id="stat"></p>
+<div id="out"></div>
+<p class="note">Legende: <span class="t out">→ 6 Stück</span> so viele kommen pro Herstellung raus · <span class="t bp">Bauplan</span> braucht Bauplan oder Talent · <span class="t mod">Modname</span> neu durch diese Mod · <span class="t mod">geändert: Mod</span> Grundspiel-Rezept, das eine Mod verändert hat. Bei „A / B / C“ reicht eins davon. Erze und Pflanzen zeigen, was der Deconstructor daraus macht. Namen auf Englisch, wie im Spiel. Stand: 2. Dezember 2026, Modliste unserer Kampagne (Modlist_26).</p>
+</div>
+</section>
+
+<section class="view" id="v-nova-patria">
+<div class="band"><div class="wrap np">
+<div>
+<a class="back" href="#start">← Alle Guides</a><br>
+<span class="pill live">Online</span>
+<h1 style="margin-top:12px">Nova Patria Spielstand-Editor</h1>
+<p class="lead">Nova Patria ist eine Kolonie-Aufbausimulation von Sower Interactive: Rom ist nie untergegangen, hat die Neue Welt erreicht und die Dampfkraft entdeckt. Mit diesem Editor änderst du Denarii, Forschungspunkte und Lagerbestände direkt im Spielstand. Anders als beim eingebauten Cheat-Menü bleiben deine Colony Goals dabei gültig.</p>
+<p class="meta"><a href="https://store.steampowered.com/app/3831720/Nova_Patria/">Nova Patria auf Steam</a> · getestet mit Version 1.1.01 · läuft komplett in deinem Browser, nichts wird hochgeladen</p>
+</div>
+<div class="box"><b>Gut zu wissen</b>
+<ul class="facts">
+<li><b>Sicherung zuerst.</b> Der Editor ändert dein Original nie, er erzeugt eine neue Datei. Eine Kopie vom saves-Ordner schadet trotzdem nicht.</li>
+<li><b>Lager: höchstens 100 pro Platz.</b> Das Spiel kürzt jeden Lagerplatz beim Laden auf 100. Mehr Vorrat heißt mehr Warehouses bauen, jedes hat 5 Plätze.</li>
+<li><b>Forschung:</b> Angesparte Punkte zählen erst, wenn die allererste Forschung abgeschlossen ist.</li>
+<li><b>Warum nicht das Cheat-Menü?</b> Das eingebaute Menü (Strg + Shift + C) markiert den Spielstand als „Cheater“, und alle Ziele dieser Partie verfallen. Der Editor rührt diese Markierung nicht an.</li>
+</ul></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap ed">
+<div class="card">
+<h3><span>1</span>Spielstand öffnen</h3>
+<div id="edDrop" class="drop" role="button" tabindex="0"><b>.save-Datei hierher ziehen</b> oder klicken zum Auswählen<br><small>Ordner: <code>%USERPROFILE%\AppData\LocalLow\Sower Interactive\Nova Patria\saves</code></small></div>
+<input id="edFile" type="file" accept=".save" hidden>
+<p id="edLoadMsg" class="msg" aria-live="polite"></p>
+</div>
+<div class="card locked" id="edVals">
+<h3><span>2</span>Werte ändern</h3>
+<div class="frow"><label for="edWealth">Denarii</label><input id="edWealth" type="number" min="0" step="1"><small id="edWealthNow"></small></div>
+<div class="frow"><label for="edResearch">Angesparte Forschungspunkte</label><input id="edResearch" type="number" min="0" step="1"><small id="edResearchNow"></small></div>
+</div>
+<div class="card locked" id="edStore" style="grid-column:1/-1">
+<h3><span>3</span>Lager füllen</h3>
+<div class="tools"><button class="btn" id="edFillAll">Alle belegten Plätze auf 100</button><label for="edEmptyRes" class="hint">Leere Plätze füllen mit</label><select id="edEmptyRes" style="width:auto"></select><button class="btn" id="edFillEmpty">Leere füllen</button></div>
+<div class="blds" id="edBlds"></div>
+</div>
+<div class="card locked" id="edSave" style="grid-column:1/-1">
+<h3><span>4</span>Speichern</h3>
+<div class="frow"><label for="edName">Name des Spielstands</label><input id="edName" type="text" maxlength="80"></div>
+<div class="tools"><button class="btn main" id="edDownload">Bearbeiteten Spielstand herunterladen</button></div>
+<p class="hint" id="edSaveHint">Die neue Datei in den saves-Ordner legen und im Spiel laden.</p>
+<p id="edSaveMsg" class="msg" aria-live="polite"></p>
+</div>
+<div class="card" style="grid-column:1/-1">
+<h3>Lieber offline?</h3>
+<p>Den Editor gibt es auch als einzelne HTML-Datei. Doppelklick, im Browser öffnen, fertig. Dort speichert er die .save-Datei direkt, ohne ZIP.</p>
+<div class="tools"><button class="btn" id="edOffline">Editor als Datei herunterladen</button><a class="btn" id="edOfflineLink" href="novapatria-editor.html" download="Nova Patria Spielstand-Editor.html" hidden>Editor als Datei herunterladen</a></div>
+<p id="edOffMsg" class="msg" aria-live="polite"></p>
+</div>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span class="fr"><svg aria-hidden="true"><use href="#reaper"/></svg>Spielwerkstatt · präsentiert von Shadiest ReapeR</span><span>Zuletzt aktualisiert: 3. Dezember 2026</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VIEWS=['start','barotrauma','nova-patria'];
+function route(){
+ const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='barotrauma')loadBaro();
+ window.scrollTo({top:0});
+}
+window.addEventListener('hashchange',route);
+
+const ORDER=['Erze','Pflanzen','Materialien','Waffen','Munition (Handwaffen)','Granaten & Sprengstoff','Geschützmunition (U-Boot)','Werkzeuge & Geräte','Ausrüstung, Kleidung & Tauchen','Treibstoff, Tanks & Energie','Elektrik & Bauteile','Medizin & Chemie','Sonstiges'];
+let D=null,loading=false,limit=300,st={q:'',inR:false,src:'all',cat:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sw-baro')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sw-baro',JSON.stringify(st))}catch(e){}};
+const hl=(t,q)=>{const e=esc(t);if(!q)return e;const i=t.toLowerCase().indexOf(q);if(i<0)return e;return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+function match(x){
+ if(st.src==='van'&&x.m&&!x.ch)return false;
+ if(st.src==='mod'&&!x.m)return false;
+ if(!st.q)return true;
+ return (st.inR?x.r:x.n).toLowerCase().includes(st.q.toLowerCase());
+}
+function render(){
+ if(!D)return;
+ const q=st.q.toLowerCase();const pool=D.filter(match);
+ const cnt={};pool.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
+ $('#chips').innerHTML=[`<button class="chip" data-c="" aria-pressed="${!st.cat}">Alle<b>${pool.length}</b></button>`].concat(ORDER.filter(c=>cnt[c]).map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${st.cat===c}">${esc(c)}<b>${cnt[c]}</b></button>`)).join('');
+ const list=st.cat?pool.filter(x=>x.c===st.cat):pool;
+ $('#stat').textContent=list.length+' von '+D.length+' Einträgen';
+ if(!list.length){$('#out').innerHTML='<p class="empty">Nichts gefunden. Probier den englischen Namen oder suche in den Zutaten.</p>';return}
+ const shown=list.slice(0,limit);const g={};shown.forEach(x=>(g[x.c]=g[x.c]||[]).push(x));
+ $('#out').innerHTML=ORDER.filter(c=>g[c]).map(c=>`<h2>${esc(c)}<small>${cnt[c]}</small></h2><ul>`+g[c].map(x=>`<li><span class="n">${st.inR?esc(x.n):hl(x.n,q)}</span><span class="r">${st.inR?hl(x.r,q):esc(x.r)}</span>${(x.a>1||x.bp||x.m)?`<span class="tags">${x.a>1?`<span class="t out">→ ${esc(x.a)} Stück</span>`:''}${x.bp?'<span class="t bp">Bauplan</span>':''}${x.m?`<span class="t mod">${x.ch?'geändert: ':''}${esc(x.m)}</span>`:''}</span>`:''}</li>`).join('')+'</ul>').join('')
+  +(list.length>limit?`<button class="more" id="more">Weitere ${Math.min(300,list.length-limit)} von ${list.length-limit} anzeigen</button>`:'');
+}
+function sync(){
+ $('#q').value=st.q;$('#inN').setAttribute('aria-pressed',!st.inR);$('#inR').setAttribute('aria-pressed',st.inR);
+ document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===st.src));
+ limit=300;render();save();
+}
+function loadBaro(){
+ if(D||loading)return;loading=true;
+ fetch('recipes.json').then(r=>r.json()).then(j=>{
+  D=j.sort((a,b)=>a.n.localeCompare(b.n,'en',{sensitivity:'base'}));
+  const mods=new Set(D.filter(x=>x.m&&!x.ch).map(x=>x.m)).size;
+  $('#sub').textContent=`${D.length} Fabricator-Rezepte aus dem Grundspiel, Home & Harbor und ${mods} Mods unserer Kampagne. Suche nach Gegenstand oder Zutat.`;
+  sync();
+ }).catch(()=>{loading=false;$('#sub').textContent='Die Rezeptdaten konnten nicht geladen werden. Bitte Seite neu laden.'});
+}
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();limit=300;render();save()},120)});
+$('#inN').onclick=()=>{st.inR=false;sync()};$('#inR').onclick=()=>{st.inR=true;sync()};
+document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{st.src=b.dataset.src;sync()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;limit=300;render();save()});
+$('#out').addEventListener('click',e=>{if(e.target.id==='more'){limit+=300;render()}});
+route();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RES={0:'— leer —',1:'Fisch',2:'Weizen',3:'Mehl',4:'Rohes Fleisch',5:'Räucherfleisch',6:'Sand',7:'Flaschen',8:'Trauben',9:'Wein',10:'Kräuter',11:'Gewürze',12:'Tabak',13:'Zigarren',14:'Stämme',15:'Bauholz',16:'Kalkstein',17:'Zement',18:'Kohle',19:'Eisenerz',20:'Stahl',21:'Gold'};
+const BCLASS={25:'Warehouse',26:'Handelsanlegestelle'};
+const CAP=100;
+let raw='',data=null,blds=[],dl=null;
+try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{dl=d;hint()}).catch(()=>{})}}catch(e){}
+function hint(){ $('edSaveHint').textContent = dl ? 'Du bekommst eine ZIP-Datei. Entpacken und die .save-Datei darin in den saves-Ordner legen, dann im Spiel laden.' : 'Die neue Datei in den saves-Ordner legen und im Spiel laden.'; }
+const opts=sel=>Object.entries(RES).map(([k,v])=>`<option value="${k}"${+k===sel?' selected':''}>${v}</option>`).join('');
+$('edEmptyRes').innerHTML=Object.entries(RES).filter(([k])=>k!=='0').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('edEmptyRes').value='20';
+const gunzip=async b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+const gzip=async t=>new Uint8Array(await new Response(new Blob([new TextEncoder().encode(t)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipOne(name,d){const fn=new TextEncoder().encode(name),crc=crc32(d),n=d.length;
+ const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,n,true);lh.setUint32(22,n,true);lh.setUint16(26,fn.length,true);
+ const cd=new DataView(new ArrayBuffer(46));cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(14,0x21,true);cd.setUint32(16,crc,true);cd.setUint32(20,n,true);cd.setUint32(24,n,true);cd.setUint16(28,fn.length,true);
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,1,true);end.setUint16(10,1,true);end.setUint32(12,46+fn.length,true);end.setUint32(16,30+fn.length+n,true);
+ return new Blob([lh,fn,d,cd,fn,end]);}
+function parseB(s){const bar=s.indexOf('|'),pos=s.slice(0,bar),rest=s.slice(bar+1);const parts=[];let dep=0,cur='';for(const ch of rest){if(ch==='[')dep++;if(ch===']')dep--;if(ch===','&&dep===0){parts.push(cur);cur=''}else cur+=ch}parts.push(cur);
+ const m=rest.match(/\[((?:\d+=[\d.]+;?)+)\]/);const slots=m?m[1].split(';').map(p=>{const[r,a]=p.split('=');return{res:+r,amt:Math.round(+a)}}):[];return{orig:s,pos,cls:+parts[6],slots,m}}
+function buildB(b){if(!b.m)return b.orig;const rest=b.orig.slice(b.orig.indexOf('|')+1);const inner=b.slots.map(s=>s.res===0?'0=0':`${s.res}=${Math.max(0,Math.min(CAP,Math.round(s.amt||0)))}`).join(';');return b.pos+'|'+rest.slice(0,b.m.index)+'['+inner+']'+rest.slice(b.m.index+b.m[0].length)}
+function render(){
+ $('edBlds').innerHTML=blds.map((b,bi)=>`<div class="bld"><h4>${esc(BCLASS[b.cls]||('Lager (Typ '+b.cls+')'))}<small>Feld ${esc(b.pos.replace('_',' / '))}</small></h4><div class="slots">${b.slots.map((s,si)=>`<div class="slot"><select data-b="${bi}" data-s="${si}" class="sres" aria-label="Rohstoff">${opts(s.res)}</select><input data-b="${bi}" data-s="${si}" class="samt" type="number" min="0" max="${CAP}" value="${s.res===0?0:s.amt}" aria-label="Menge"></div>`).join('')}</div></div>`).join('')||'<p class="hint">Keine Lagergebäude in diesem Spielstand.</p>';
+}
+$('edBlds').addEventListener('change',e=>{const el=e.target;if(!el.classList.contains('sres'))return;const s=blds[+el.dataset.b].slots[+el.dataset.s];s.res=+el.value;if(s.res===0)s.amt=0;else if(!s.amt)s.amt=CAP;render()});
+$('edBlds').addEventListener('input',e=>{const el=e.target;if(el.classList.contains('samt'))blds[+el.dataset.b].slots[+el.dataset.s].amt=+el.value});
+async function load(f){const msg=$('edLoadMsg');msg.className='msg';msg.textContent='Lade …';
+ try{raw=await gunzip(await f.arrayBuffer());data=JSON.parse(raw);
+  if(!('WealthTotal' in data)||!Array.isArray(data.TransportBuildings))throw new Error('Das sieht nicht nach einem Nova-Patria-Spielstand aus.');
+  const r=Math.round(data.ExcessResearchPoints||0);
+  $('edWealth').value=data.WealthTotal;$('edWealthNow').textContent='aktuell '+Number(data.WealthTotal).toLocaleString('de-AT');
+  $('edResearch').value=r;$('edResearchNow').textContent='aktuell '+r.toLocaleString('de-AT');
+  $('edName').value=String(data.SaveName||'Spielstand')+' (bearbeitet)';
+  blds=data.TransportBuildings.map(parseB);render();
+  ['edVals','edStore','edSave'].forEach(id=>$(id).classList.remove('locked'));
+  msg.className='msg ok';msg.textContent=`Geladen: „${data.SaveName}“ · ${String(data.SaveInGameDate||'').replace(/<br>/g,' ')} · Version ${data.GameVersion} · Cheat-Markierung: ${data.isPlayerCheater?'JA, schon gesetzt':'nein'}`;
+ }catch(e){msg.className='msg bad';msg.textContent='Fehler: '+(e&&e.message||'Datei konnte nicht gelesen werden.');['edVals','edStore','edSave'].forEach(id=>$(id).classList.add('locked'))}}
+function rep(t,re,v){if(!re.test(t))throw new Error('Feld nicht gefunden');return t.replace(re,v)}
+$('edDownload').onclick=async()=>{const msg=$('edSaveMsg');msg.className='msg';msg.textContent='';
+ try{let out=raw;const w=Math.max(0,Math.floor(+$('edWealth').value||0));const r=Math.max(0,Math.floor(+$('edResearch').value||0));const name=($('edName').value||'bearbeitet').trim().replace(/[\\/:*?"<>|]/g,'_')||'bearbeitet';
+  out=rep(out,/"WealthTotal":-?\d+/,`"WealthTotal":${w}`);
+  out=rep(out,/"ExcessResearchPoints":-?[\d.eE+-]+/,`"ExcessResearchPoints":${r}.0`);
+  out=rep(out,/"SaveName":"(?:[^"\\]|\\.)*"/,`"SaveName":${JSON.stringify(name)}`);
+  const i0=out.indexOf('"TransportBuildings":[');let head=out.slice(0,i0),tail=out.slice(i0);
+  for(const b of blds){const o=JSON.stringify(b.orig),n=JSON.stringify(buildB(b));const i=tail.indexOf(o);if(i<0)throw new Error('Lager '+b.pos+' nicht gefunden');tail=tail.slice(0,i)+n+tail.slice(i+o.length)}
+  out=head+tail;const chk=JSON.parse(out);if(chk.WealthTotal!==w||chk.isPlayerCheater!==data.isPlayerCheater)throw new Error('Prüfung fehlgeschlagen');
+  const gz=await gzip(out);
+  if(dl){try{await dl.save({filename:name+'.zip',data:zipOne(name+'.save',gz)});msg.className='msg ok';msg.textContent=`Gespeichert: „${name}.zip“. Entpacken und „${name}.save“ in den saves-Ordner legen.`}
+   catch(e){const c=e&&e.code;msg.className='msg bad';msg.textContent=c==='declined'?'Download abgebrochen.':c==='rate_limited'?'Kurz warten und nochmal klicken.':'Download hier nicht möglich. Nimm den Offline-Editor weiter unten.'}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gz]));a.download=name+'.save';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.className='msg ok';msg.textContent=`Gespeichert als „${name}.save“. Jetzt in den saves-Ordner verschieben.`}
+ }catch(e){msg.className='msg bad';msg.textContent='Fehler: '+(e&&e.message||e)}};
+$('edOffline').onclick=async()=>{const msg=$('edOffMsg');msg.className='msg';
+ if(!dl){$('edOffline').hidden=true;$('edOfflineLink').hidden=false;$('edOfflineLink').click();return}
+ try{const t=await (await fetch('novapatria-editor.html')).text();await dl.save({filename:'Nova Patria Spielstand-Editor.html',data:t});msg.className='msg ok';msg.textContent='Gespeichert. Datei per Doppelklick in Chrome, Edge oder Firefox öffnen.'}
+ catch(e){msg.className='msg bad';msg.textContent=e&&e.code==='declined'?'Download abgebrochen.':'Download hier nicht möglich.'}};
+$('edFillAll').onclick=()=>{blds.forEach(b=>b.slots.forEach(s=>{if(s.res!==0)s.amt=CAP}));render()};
+$('edFillEmpty').onclick=()=>{const r=+$('edEmptyRes').value;blds.forEach(b=>b.slots.forEach(s=>{if(s.res===0){s.res=r;s.amt=CAP}}));render()};
+const drop=$('edDrop');
+drop.onclick=()=>$('edFile').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('edFile').click()}};
+$('edFile').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Patria – Spielstand-Editor</title>
+<style>
+  :root{--bg:#1b1712;--panel:#262019;--line:#3d3328;--text:#efe6d8;--mut:#a89a86;--acc:#d9a441;--ok:#7fb069;--bad:#e07a5f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+  main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:24px;margin:0 0 4px;letter-spacing:.3px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+  .card h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin:0 0 12px}
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;cursor:pointer;color:var(--mut)}
+  .drop.hover{border-color:var(--acc);color:var(--text)}
+  .row{display:grid;grid-template-columns:200px 1fr auto;gap:10px;align-items:center;margin:8px 0}
+  .row .now{color:var(--mut);font-size:13px}
+  input,select,button{font:inherit;color:var(--text);background:#1f1a14;border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+  input[type=number]{width:100%}
+  button{cursor:pointer;background:#3a2f22}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);color:#1b1712;border-color:var(--acc);font-weight:600;padding:10px 18px}
+  .bld{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .bld:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .bld h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+  .bld h3 small{color:var(--mut);font-weight:400}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+  .slot{display:grid;grid-template-columns:1fr 64px;gap:4px;background:#1f1a14;border:1px solid var(--line);border-radius:6px;padding:6px}
+  .slot select,.slot input{padding:5px 6px;font-size:13px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .msg{margin-top:10px;font-size:14px}
+  .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+  .hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+  .hidden{display:none}
+  code{background:#1f1a14;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nova Patria <span>Spielstand-Editor</span></h1>
+  <p class="sub">Denarii, Forschungspunkte und Lagerbestände ändern – ohne Cheat-Flag. Alles läuft lokal im Browser, nichts wird hochgeladen.</p>
+
+  <div class="card">
+    <h2>1 · Spielstand öffnen</h2>
+    <div id="drop" class="drop">.save-Datei hierher ziehen oder <u>klicken zum Auswählen</u><br>
+      <small>Ordner: <code>%USERPROFILE%\AppData\LocalLow\Sower Interactive\Nova Patria\saves</code></small></div>
+    <input id="file" type="file" accept=".save" class="hidden">
+    <div id="loadmsg" class="msg"></div>
+  </div>
+
+  <div id="editor" class="hidden">
+    <div class="card">
+      <h2>2 · Werte</h2>
+      <div class="row"><label for="wealth">Denarii</label><input id="wealth" type="number" min="0" step="1"><span class="now" id="wealthNow"></span></div>
+      <div class="row"><label for="research">Angesparte Forschungspunkte</label><input id="research" type="number" min="0" step="1"><span class="now" id="researchNow"></span></div>
+      <p class="hint">Forschungspunkte werden erst nutzbar, wenn die erste Forschung („root_01“) abgeschlossen ist.</p>
+    </div>
+
+    <div class="card">
+      <h2>3 · Lager</h2>
+      <div class="bar" style="margin-bottom:12px">
+        <button id="fillAll">Alle belegten Plätze auf 100</button>
+        <label>Leere Plätze füllen mit
+          <select id="emptyRes"></select></label>
+        <button id="fillEmpty">Leere füllen</button>
+      </div>
+      <div id="buildings"></div>
+      <p class="hint">Das Spiel kürzt jeden Lagerplatz beim Laden auf 100. Mehr Vorrat = mehr Warehouses bauen.</p>
+    </div>
+
+    <div class="card">
+      <h2>4 · Speichern</h2>
+      <div class="row"><label for="saveName">Name des Spielstands</label><input id="saveName" type="text"><span></span></div>
+      <div class="bar"><button id="download" class="primary">Bearbeiteten Spielstand herunterladen</button></div>
+      <p class="hint">Die heruntergeladene Datei in den <code>saves</code>-Ordner verschieben und im Spiel laden. Das Original bleibt unverändert.</p>
+      <div id="savemsg" class="msg"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const RES = {0:'— leer —',1:'Fisch',2:'Weizen',3:'Mehl',4:'Rohes Fleisch',5:'Räucherfleisch',6:'Sand',7:'Flaschen',8:'Trauben',9:'Wein',10:'Kräuter',11:'Gewürze',12:'Tabak',13:'Zigarren',14:'Stämme',15:'Bauholz',16:'Kalkstein',17:'Zement',18:'Kohle',19:'Eisenerz',20:'Stahl',21:'Gold'};
+const BCLASS = {25:'Warehouse',26:'Handelsanlegestelle'};
+const CAP = 100;
+let raw = '', data = null, fileName = '', blds = [];
+
+const $ = id => document.getElementById(id);
+const resOptions = sel => Object.entries(RES).map(([k,v]) => `<option value="${k}"${+k===sel?' selected':''}>${v}</option>`).join('');
+$('emptyRes').innerHTML = Object.entries(RES).filter(([k])=>k!=='0').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('emptyRes').value = '20';
+
+async function gunzip(buf){ return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+async function gzip(text){ return await new Response(new Blob([new TextEncoder().encode(text)]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); }
+
+function parseBuilding(s){
+  const bar = s.indexOf('|');
+  const pos = s.slice(0,bar);
+  const rest = s.slice(bar+1);
+  // top-level fields split (ignores commas inside brackets)
+  const parts=[]; let depth=0, cur='';
+  for(const ch of rest){ if(ch==='[')depth++; if(ch===']')depth--; if(ch===','&&depth===0){parts.push(cur);cur='';} else cur+=ch; }
+  parts.push(cur);
+  const cls = +parts[6];
+  const m = rest.match(/\[((?:\d+=[\d.]+;?)+)\]/);
+  const slots = m ? m[1].split(';').map(p=>{const [r,a]=p.split('=');return {res:+r, amt:Math.round(+a)};}) : [];
+  return {orig:s, pos, cls, slots, m};
+}
+function buildString(b){
+  if(!b.m) return b.orig;
+  const bar=b.orig.indexOf('|'); const rest=b.orig.slice(bar+1);
+  const inner = b.slots.map(s=> s.res===0 ? '0=0' : `${s.res}=${Math.max(0,Math.min(CAP,Math.round(s.amt)))}`).join(';');
+  return b.pos+'|'+rest.slice(0,b.m.index)+'['+inner+']'+rest.slice(b.m.index+b.m[0].length);
+}
+
+function render(){
+  $('buildings').innerHTML = blds.map((b,bi)=>`
+    <div class="bld"><h3>${BCLASS[b.cls]||('Lager (Typ '+b.cls+')')} <small>Feld ${b.pos.replace('_',' / ')}</small></h3>
+    <div class="slots">${b.slots.map((s,si)=>`
+      <div class="slot"><select data-b="${bi}" data-s="${si}" class="sres">${resOptions(s.res)}</select>
+      <input data-b="${bi}" data-s="${si}" class="samt" type="number" min="0" max="${CAP}" value="${s.res===0?0:s.amt}"></div>`).join('')}
+    </div></div>`).join('') || '<p class="hint">Keine Lagergebäude gefunden.</p>';
+  document.querySelectorAll('.sres').forEach(el=>el.onchange=e=>{const s=blds[+el.dataset.b].slots[+el.dataset.s]; s.res=+el.value; if(s.res===0)s.amt=0; else if(!s.amt)s.amt=CAP; render();});
+  document.querySelectorAll('.samt').forEach(el=>el.oninput=()=>{blds[+el.dataset.b].slots[+el.dataset.s].amt=+el.value;});
+}
+
+async function load(file){
+  const msg=$('loadmsg'); msg.className='msg'; msg.textContent='Lade …';
+  try{
+    raw = await gunzip(await file.arrayBuffer());
+    data = JSON.parse(raw);
+    if(!('WealthTotal' in data) || !Array.isArray(data.TransportBuildings)) throw new Error('Das sieht nicht nach einem Nova-Patria-Spielstand aus.');
+    fileName = file.name;
+    $('wealth').value = data.WealthTotal; $('wealthNow').textContent = 'aktuell '+data.WealthTotal.toLocaleString('de-AT');
+    $('research').value = Math.round(data.ExcessResearchPoints||0); $('researchNow').textContent = 'aktuell '+Math.round(data.ExcessResearchPoints||0).toLocaleString('de-AT');
+    $('saveName').value = data.SaveName + ' (bearbeitet)';
+    blds = data.TransportBuildings.map(parseBuilding);
+    render();
+    $('editor').classList.remove('hidden');
+    msg.className='msg ok';
+    msg.textContent = `Geladen: „${data.SaveName}“ · ${String(data.SaveInGameDate||'').replace(/<br>/g,' ')} · Version ${data.GameVersion} · Cheat-Flag: ${data.isPlayerCheater?'JA (gesetzt)':'nein'}`;
+  }catch(e){ msg.className='msg bad'; msg.textContent='Fehler: '+e.message; $('editor').classList.add('hidden'); }
+}
+
+function replaceOnce(text, re, repl){
+  if(!re.test(text)) throw new Error('Feld nicht gefunden: '+re);
+  return text.replace(re, repl);
+}
+
+$('download').onclick = async ()=>{
+  const msg=$('savemsg'); msg.className='msg';
+  try{
+    let out = raw;
+    const w = Math.max(0, Math.floor(+$('wealth').value||0));
+    const r = Math.max(0, +$('research').value||0);
+    const name = ($('saveName').value||'bearbeitet').trim();
+    out = replaceOnce(out, /"WealthTotal":-?\d+/, `"WealthTotal":${w}`);
+    out = replaceOnce(out, /"ExcessResearchPoints":-?[\d.eE+-]+/, `"ExcessResearchPoints":${Number.isInteger(r)?r+'.0':r}`);
+    out = replaceOnce(out, /"SaveName":"(?:[^"\\]|\\.)*"/, `"SaveName":${JSON.stringify(name)}`);
+    const tbStart = out.indexOf('"TransportBuildings":[');
+    let head = out.slice(0,tbStart), tail = out.slice(tbStart);
+    for(const b of blds){
+      const oldLit = JSON.stringify(b.orig), newLit = JSON.stringify(buildString(b));
+      const i = tail.indexOf(oldLit); if(i<0) throw new Error('Lager '+b.pos+' nicht gefunden');
+      tail = tail.slice(0,i) + newLit + tail.slice(i+oldLit.length);
+    }
+    out = head + tail;
+    const check = JSON.parse(out);
+    if(check.WealthTotal!==w || check.isPlayerCheater!==data.isPlayerCheater) throw new Error('Prüfung fehlgeschlagen');
+    const blob = await gzip(out);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[\\/:*?"<>|]/g,'_') + '.save';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    msg.className='msg ok'; msg.textContent = `Gespeichert als „${a.download}“ – jetzt in den saves-Ordner verschieben.`;
+  }catch(e){ msg.className='msg bad'; msg.textContent='Fehler: '+e.message; }
+};
+
+$('fillAll').onclick = ()=>{ blds.forEach(b=>b.slots.forEach(s=>{ if(s.res!==0) s.amt=CAP; })); render(); };
+$('fillEmpty').onclick = ()=>{ const r=+$('emptyRes').value; blds.forEach(b=>b.slots.forEach(s=>{ if(s.res===0){ s.res=r; s.amt=CAP; } })); render(); };
+
+const drop=$('drop');
+drop.onclick=()=>$('file').click();
+$('file').onchange=e=>{ if(e.target.files[0]) load(e.target.files[0]); };
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover');}));
+drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) load(f); });
+</script>
+</body>
+</html>
