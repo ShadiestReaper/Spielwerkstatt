@@ -93,6 +93,13 @@ h4.sub{font:600 16px "Chakra Petch",sans-serif;margin:8px 0 0}
 .tchip button:hover{background:var(--redbg);color:var(--red)}
 .tchip.mod{border-style:dashed}
 .prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.pick{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;display:grid;gap:10px}
+.pchips .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#1c1208)}
+.plist{display:grid;grid-auto-rows:max-content;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px;max-height:420px;overflow-y:auto;padding-right:4px}
+.pit{font:inherit;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer;display:grid;gap:2px}
+.pit:hover{border-color:var(--gold)}
+.pit b{font-weight:600;font-size:15px}.pit small{color:var(--mute);font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pit[disabled]{opacity:.45;cursor:default}
 /* Barotrauma */
 .baro{--bg2:light-dark(#eef4f3,#08181c);background:var(--bg2)}
 .bhead{background:light-dark(#0d2a2f,#04100f);color:#dcebe8;position:relative;overflow:hidden}
@@ -398,9 +405,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <h3><span>3</span>Eigenschaften</h3>
 <div class="tchips" id="ceTList"></div>
 <div class="tools">
-<input id="ceTAdd" list="ceTOpts" placeholder="Eigenschaft hinzufügen, z. B. Genie" aria-label="Eigenschaft hinzufügen" style="flex:1 1 260px">
-<datalist id="ceTOpts"></datalist>
-<button class="btn" id="ceTAddBtn">Hinzufügen</button>
+<input id="ceTAdd" type="search" placeholder="Eigenschaft suchen, z. B. Genie" aria-label="Eigenschaft suchen" autocomplete="off" style="flex:1 1 260px">
+<button class="btn main" id="ceTAddBtn" aria-expanded="false" aria-controls="cePick">+ Hinzufügen</button>
+</div>
+<div class="pick" id="cePick" hidden>
+<div class="chips pchips" id="cePickCats"></div>
+<div class="plist" id="cePickList"></div>
 </div>
 <p id="ceTMsg" class="msg" aria-live="polite"></p>
 </div>
@@ -607,31 +617,42 @@ try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('d
 function hint(){$('ceSaveHint').textContent=dl?'Du bekommst eine ZIP-Datei. Entpacken und die .ck3-Datei darin in den save-games-Ordner legen, dann im Spiel laden.':'Die neue .ck3-Datei in den save-games-Ordner legen und im Spiel laden.'}
 const tName=k=>byKey[k]?byKey[k].n:k;
 function lock(on){['ceVals','ceTraits','ceSave'].forEach(id=>$(id).classList.toggle('locked',on))}
-function fillTraitOpts(){
- const seen=new Set();
- $('ceTOpts').innerHTML=S.lookup.map(k=>{const n=tName(k);const v=n===k?k:`${n} (${k})`;if(seen.has(v))return'';seen.add(v);return `<option value="${esc(v)}">`}).join('');
- renderTraits();
+let pickCat='';
+function fillTraitOpts(){renderTraits();if(!$('cePick').hidden)renderPick()}
+const CATS2=[...CORDER,'Weitere (aus deinem Spielstand)'];
+const catOf=k=>byKey[k]?byKey[k].c:'Weitere (aus deinem Spielstand)';
+function renderPick(){
+ if(!S)return;
+ const q=$('ceTAdd').value.trim().toLowerCase();
+ const all=S.lookup.map((k,i)=>({k,i,n:tName(k),c:catOf(k)})).filter(x=>!q||x.n.toLowerCase().includes(q)||x.k.includes(q));
+ const cnt={};all.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
+ if(pickCat&&!cnt[pickCat])pickCat='';
+ $('cePickCats').innerHTML=[`<button class="chip" data-c="" aria-pressed="${!pickCat}">Alle<b>${all.length}</b></button>`].concat(CATS2.filter(c=>cnt[c]).map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${pickCat===c}">${esc(c)}<b>${cnt[c]}</b></button>`)).join('');
+ const list=(pickCat?all.filter(x=>x.c===pickCat):all).sort((a,b)=>CATS2.indexOf(a.c)-CATS2.indexOf(b.c)||a.n.localeCompare(b.n,'de'));
+ $('cePickList').innerHTML=list.length?list.map(x=>{const t=byKey[x.k];const has=traits.includes(x.i);
+  const info=has?'hat er schon':t&&t.m.length?t.m.slice(0,3).map(m=>m[0]+' '+m[1]).join(' · '):(t?t.c:x.k);
+  return `<button class="pit" data-i="${x.i}"${has?' disabled':''}><b>${esc(x.n)}</b><small>${esc(info)}</small></button>`}).join(''):'<p class="hint">Nichts gefunden.</p>';
 }
+function openPick(on){$('cePick').hidden=!on;$('ceTAddBtn').setAttribute('aria-expanded',on);if(on)renderPick()}
+$('cePickCats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pickCat=b.dataset.c;renderPick()});
+$('cePickList').addEventListener('click',e=>{const b=e.target.closest('.pit');if(!b||b.disabled)return;addIndex(+b.dataset.i);renderPick()});
+$('ceTAdd').addEventListener('input',()=>{if(S)openPick(true)});
 function renderTraits(){
  $('ceTList').innerHTML=traits.length?traits.map((i,x)=>{const k=S.lookup[i]||('#'+i);return `<span class="tchip${byKey[k]?'':' mod'}" title="${esc(k)}">${esc(tName(k))}<button data-x="${x}" aria-label="${esc(tName(k))} entfernen">×</button></span>`}).join(''):'<p class="hint">Keine Eigenschaften.</p>';
 }
-$('ceTList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;traits.splice(+b.dataset.x,1);renderTraits();$('ceTMsg').textContent=''});
-function addTrait(){
- const v=$('ceTAdd').value.trim(),msg=$('ceTMsg');msg.className='msg';
- if(!v)return;
- const m=v.match(/\(([a-z0-9_]+)\)$/);let key=m?m[1]:null;
- if(!key){const lv=v.toLowerCase();key=S.lookup.find(k=>k===v)||S.lookup.find(k=>tName(k).toLowerCase()===lv)}
- const i=key?S.lookup.indexOf(key):-1;
- if(i<0){msg.className='msg bad';msg.textContent='Diese Eigenschaft gibt es in diesem Spielstand nicht.';return}
+$('ceTList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;traits.splice(+b.dataset.x,1);renderTraits();$('ceTMsg').textContent='';if(!$('cePick').hidden)renderPick()});
+function addIndex(i){
+ const msg=$('ceTMsg');msg.className='msg';
  if(traits.includes(i)){msg.className='msg bad';msg.textContent='Hat der Charakter schon.';return}
- traits.push(i);$('ceTAdd').value='';renderTraits();
+ const key=S.lookup[i];traits.push(i);renderTraits();
  const t=byKey[key],have=traits.map(x=>tName(S.lookup[x]));
  const clash=t&&t.o?t.o.filter(o=>have.includes(o)):[];
  const grp=t&&t.g?traits.filter(x=>x!==i&&byKey[S.lookup[x]]&&byKey[S.lookup[x]].g===t.g).map(x=>tName(S.lookup[x])):[];
  if(clash.length||grp.length){msg.className='msg bad';msg.textContent='Achtung: '+tName(key)+' verträgt sich nicht mit '+[...clash,...grp].join(', ')+'. Am besten eine davon entfernen.'}
  else{msg.className='msg ok';msg.textContent=tName(key)+' hinzugefügt.'}
 }
-$('ceTAddBtn').onclick=addTrait;$('ceTAdd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTrait()}});
+$('ceTAddBtn').onclick=()=>openPick($('cePick').hidden);
+$('ceTAdd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('cePickList').querySelector('.pit:not([disabled])');if(b){addIndex(+b.dataset.i);$('ceTAdd').value='';renderPick()}}if(e.key==='Escape')openPick(false)});
 $('ceMax').onclick=()=>document.querySelectorAll('.ceSk').forEach(i=>i.value=30);
 async function load(f){
  const msg=$('ceLoadMsg');msg.className='msg';msg.textContent='Lese Spielstand …';lock(true);
