@@ -131,6 +131,48 @@ mark{background:var(--mintbg);color:var(--mint);border-radius:3px;padding:0 2px}
 .more{display:block;margin:24px auto 0;font:inherit;font-weight:600;padding:10px 20px;min-height:44px;border-radius:10px;border:1.5px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 .note{font-size:14px;color:var(--mute);margin-top:30px;max-width:80ch}
+/* Barotrauma Editor */
+.bed .card{border-color:light-dark(#cfe0dc,#1d3a3c)}
+.bed input:not([type=file]):not([type=checkbox]):focus,.bed select:focus{border-color:var(--mint);box-shadow:0 0 0 3px var(--mintbg)}
+.bed .btn.main{background:var(--mint);border-color:var(--mint);color:light-dark(#fff,#04100f)}
+.bed .btn:hover{border-color:var(--mint)}
+.bed .drop:hover,.bed .drop.hover{border-color:var(--mint)}
+.ed.bed h3 span{background:var(--mint);color:light-dark(#fff,#04100f)}
+.bed h4.sub small{font:400 13px "IBM Plex Sans",sans-serif;margin-left:6px}
+.bed .vgrid .frow{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+.bset .frow{grid-template-columns:minmax(0,190px) minmax(0,1fr)!important}
+.ed.bed input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--mint);margin:0}
+.bchk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.bcrew{display:grid;gap:10px}
+.bch{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.bch>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-height:48px}
+.bch>summary::-webkit-details-marker{display:none}
+.bch>summary::before{content:"▸";color:var(--mint);font-weight:700}
+.bch[open]>summary::before{content:"▾"}
+.bch>summary b{font:600 18px "Chakra Petch",sans-serif}
+.bch>summary small{color:var(--mute);font-size:14px}
+.bch .t{align-self:center}
+.bchb{padding:4px 16px 18px;display:grid;gap:14px;border-top:1px solid var(--line)}
+.bchb h4{font:600 16px "Chakra Petch",sans-serif;margin:6px 0 0}
+.bchb .vgrid .frow{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+.btal .tchip{border-color:var(--mint)}
+.btal .tchip.mod{border-color:var(--line)}
+.btal .tchip.new{background:var(--mintbg)}
+.bpick{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:12px;background:var(--panel)}
+.bpick .tools select{width:auto}
+.btree h5{font:600 15px "Chakra Petch",sans-serif;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.btree h5 small{font:400 13px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.btier{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px;margin-bottom:6px}
+.btn-t{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer;display:grid;gap:2px}
+.btn-t:hover{border-color:var(--mint)}
+.btn-t b{font-weight:600;font-size:15px}
+.btn-t small{color:var(--mute);font-size:13px;line-height:1.35}
+.btn-t[aria-pressed=true]{background:var(--mintbg);border-color:var(--mint)}
+.btn-t[aria-pressed=true] b::before{content:"✓ ";color:var(--mint)}
+.bdead{color:var(--red);font-weight:600}
+.bspec .btiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}
+.bspec .btier{grid-template-columns:minmax(0,1fr);margin:0;align-content:start}
+.btn.mint{display:inline-flex;align-items:center;text-decoration:none;background:#5fe0c0;border-color:#5fe0c0;color:#04100f}
 /* Nova Patria */
 .np{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
@@ -258,6 +300,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <h2>Was es gibt</h2>
 <div class="cards">
 <a class="card" href="#barotrauma"><span class="pill live">Online</span><h3>Barotrauma Rezeptbuch</h3><p id="cardBaro">Alle Fabricator-Rezepte inklusive Mod-Rezepte, durchsuchbar nach Name und Zutaten.</p><span class="go">Öffnen →</span></a>
+<a class="card" href="#baro-editor"><span class="pill live">Neu</span><h3>Barotrauma Spielstand-Editor</h3><p>Geld, Fraktionsruf, Kampagnen-Einstellungen, Crew-Skills, Erfahrung und Talente ändern. Einzel- und Mehrspieler.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#nova-patria"><span class="pill live">Online</span><h3>Nova Patria Spielstand-Editor</h3><p>Denarii, Forschungspunkte und Lager im Spielstand ändern, direkt im Browser und ohne dass deine Colony Goals verfallen.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#ck3"><span class="pill live">Online</span><h3>Crusader Kings 3: Eigenschaften</h3><p>Alle Eigenschaften (Traits) des Grundspiels mit ihren Effekten, Gegensätzen und Vererbung. Auf Deutsch, wie im Spiel.</p><span class="go">Öffnen →</span></a>
 <a class="card" href="#ck3-editor"><span class="pill live">Neu</span><h3>Crusader Kings 3: Spielstand-Editor</h3><p>Gold, Prestige, Frömmigkeit, Fähigkeiten und Eigenschaften deines Charakters ändern, direkt im Browser.</p><span class="go">Öffnen →</span></a>
@@ -277,6 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#5fe0c0"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55" stroke-opacity=".7"/><circle cx="100" cy="100" r="80" stroke-opacity=".45"/><path d="M100 100 L170 60" stroke-width="2"/></g><circle cx="138" cy="72" r="4" fill="#e58a5c"/></svg>
 <h1 style="font-family:'Chakra Petch',sans-serif;font-weight:600">Barotrauma Rezeptbuch</h1>
 <p id="sub">Rezepte werden geladen …</p>
+<p class="cklinks" style="position:relative"><a class="btn mint" href="#baro-editor">Zum Spielstand-Editor →</a></p>
 </div></div>
 <div class="console">
 <div class="row">
@@ -291,6 +335,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div id="out"></div>
 <p class="note">Legende: <span class="t out">→ 6 Stück</span> so viele kommen pro Herstellung raus · <span class="t bp">Bauplan</span> braucht Bauplan oder Talent · <span class="t mod">Modname</span> neu durch diese Mod · <span class="t mod">geändert: Mod</span> Grundspiel-Rezept, das eine Mod verändert hat. Bei „A / B / C“ reicht eins davon. Erze und Pflanzen zeigen, was der Deconstructor daraus macht. Namen auf Englisch, wie im Spiel. Stand: 2. Dezember 2026, Modliste unserer Kampagne (Modlist_26).</p>
 </div>
+</section>
+
+<section class="view baro" id="v-baro-editor">
+<div class="band bhead"><div class="wrap">
+<a class="back light" href="#barotrauma">← Rezeptbuch</a>
+<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#5fe0c0"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55" stroke-opacity=".7"/><circle cx="100" cy="100" r="80" stroke-opacity=".45"/><path d="M100 100 L170 60" stroke-width="2"/></g><circle cx="138" cy="72" r="4" fill="#e58a5c"/></svg>
+<h1 style="font-family:'Chakra Petch',sans-serif;font-weight:600">Barotrauma Spielstand-Editor</h1>
+<p>Geld, Fraktionsruf, Kampagnen-Einstellungen und deine Crew mit Skills, Erfahrung und Talenten ändern. Für Einzelspieler- und Mehrspieler-Kampagnen. Läuft komplett in deinem Browser, nichts wird hochgeladen.</p>
+</div></div>
+<div class="band"><div class="wrap ed bed">
+<div class="card">
+<h3><span>1</span>Spielstand öffnen</h3>
+<div id="beDrop" class="drop" role="button" tabindex="0"><b>.save-Datei hierher ziehen</b> oder klicken zum Auswählen<br><small>Mehrspieler: die passende <code>…_CharacterData.xml</code> gleich mit auswählen, dann sind auch die Spielercharaktere dabei.<br>Ordner: <code>%LOCALAPPDATA%\Daedalic Entertainment GmbH\Barotrauma</code> (Mehrspieler im Unterordner <code>Multiplayer</code>)</small></div>
+<input id="beFile" type="file" accept=".save,.xml" multiple hidden>
+<p id="beLoadMsg" class="msg" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>Gut zu wissen</h3>
+<ul class="facts">
+<li><b>Sicherung zuerst.</b> Der Editor ändert dein Original nie, er erzeugt neue Dateien. Eine Kopie vom Save-Ordner schadet trotzdem nicht.</li>
+<li><b>Spiel vorher schließen</b> bzw. die Kampagne verlassen, sonst überschreibt Barotrauma deine Änderungen.</li>
+<li><b>Talente</b> aus dem Editor wirken dauerhaft. Einmalige Belohnungen beim Freischalten (Gegenstände, Bonus-EP) gibt es dabei aber eventuell nicht. Wer ganz sicher gehen will, gibt nur Talentpunkte und wählt im Spiel.</li>
+<li><b>Mods</b> bleiben unangetastet. Mod-Talente und Mod-Fraktionen werden angezeigt und lassen sich mitbearbeiten.</li>
+<li><b>Status: neu.</b> Getestet mit Version 1.15.34.1. Bitte zuerst mit einem unwichtigen Spielstand ausprobieren.</li>
+</ul>
+</div>
+<div class="card locked" id="beCamp">
+<h3><span>2</span>Kampagne</h3>
+<p class="hint" id="beInfo"></p>
+<div class="frow"><label for="beMoney">Geld (Bank)</label><input id="beMoney" type="number" min="0" step="1"><small id="beMoneyNow"></small></div>
+<h4 class="sub">Fraktionsruf <small class="hint">von −100 bis 100</small></h4>
+<div class="vgrid" id="beRep"></div>
+<p class="hint">Leeres Feld heißt: noch nie verändert, das Spiel nimmt den Startwert.</p>
+</div>
+<div class="card locked" id="beSet">
+<h3><span>3</span>Kampagnen-Einstellungen</h3>
+<div class="vgrid bset" id="beSettings"></div>
+</div>
+<div class="card locked" id="beCrewCard" style="grid-column:1/-1">
+<h3><span>4</span>Crew</h3>
+<div class="tools"><button class="btn" id="beAllSkills">Alle Skills der ganzen Crew auf 100</button><label class="hint bchk"><input type="checkbox" id="beAutoPts" checked> Talentpunkte automatisch ausgleichen</label></div>
+<p class="hint">Mit dem Haken bekommt ein Charakter für jedes Talent, das du hier hinzufügst, einen zusätzlichen Talentpunkt. So bleiben seine freien Punkte gleich und er kann im Spiel weiter normal Talente wählen.</p>
+<div id="beCrew" class="bcrew"></div>
+</div>
+<div class="card locked" id="beSave" style="grid-column:1/-1">
+<h3><span>5</span>Speichern</h3>
+<div class="frow"><label for="beName">Name des Spielstands</label><input id="beName" type="text" maxlength="80"><small>Wird zum Dateinamen. Mehrspieler-Save und CharacterData bekommen automatisch passende Namen.</small></div>
+<div class="tools"><button class="btn main" id="beDownload">Bearbeiteten Spielstand herunterladen</button></div>
+<p class="hint" id="beSaveHint">Die neue(n) Datei(en) in denselben Ordner wie das Original legen und die Kampagne im Spiel laden.</p>
+<p id="beSaveMsg" class="msg" aria-live="polite"></p>
+</div>
+</div></div>
 </section>
 
 <section class="view" id="v-nova-patria">
@@ -433,12 +529,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VIEWS=['start','barotrauma','nova-patria','ck3','ck3-editor'];
+const VIEWS=['start','barotrauma','baro-editor','nova-patria','ck3','ck3-editor'];
 function route(){
  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='barotrauma')loadBaro();
+ if(v==='baro-editor')window.baroEdLoad&&window.baroEdLoad();
  if(v==='ck3'||v==='ck3-editor')window.ck3Load&&window.ck3Load();
  window.scrollTo({top:0});
 }
@@ -559,6 +656,7 @@ $('edFile').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f)});
 }
 </script>
+<script src="baroeditor.js"></script>
 <script src="ck3save.js"></script>
 <script>
 {
