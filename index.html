@@ -722,7 +722,7 @@ function sync(){$('btQ').value=st.q;$('btInN').setAttribute('aria-pressed',!st.i
  document.querySelectorAll('[data-bsrc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bsrc===st.src));limit=120;render();save()}
 window.baroTalLoad=()=>{
  if(D||loading)return;loading=true;
- fetch('baro-talentliste.json').then(r=>r.json()).then(j=>{D=j;
+ fetch('baro-talentliste.json?v=2026120302').then(r=>r.json()).then(j=>{D=j;
   const mods=new Set(D.filter(x=>x.m).map(x=>x.m)).size;
   $('btSub').textContent=`${D.length} Talente aus dem Grundspiel und ${mods} Mods unserer Kampagne, mit Wirkung und Talentbaum. Suche nach Name oder Wirkung.`;sync();
  }).catch(()=>{loading=false;$('btSub').textContent='Die Talentdaten konnten nicht geladen werden. Bitte Seite neu laden.'});
@@ -735,7 +735,7 @@ $('btMore').onclick=()=>{limit+=120;render()};
 if(location.hash==='#baro-talente')window.baroTalLoad();
 }
 </script>
-<script src="baroeditor.js"></script>
+<script src="baroeditor.js?v=2026120302"></script>
 <script src="ck3save.js"></script>
 <script>
 {

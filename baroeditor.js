@@ -2,8 +2,8 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let TD=null,TM=null,tdLoading=null,tmLoading=null,mode='van';
-const loadTD=()=>tdLoading||(tdLoading=fetch('baro-talents.json').then(r=>r.json()).then(j=>TD=j).catch(()=>{tdLoading=null;return null}));
-const loadTM=()=>tmLoading||(tmLoading=fetch('baro-talents-mods.json').then(r=>r.json()).then(j=>TM=j).catch(()=>{tmLoading=null;return null}));
+const loadTD=()=>tdLoading||(tdLoading=fetch('baro-talents.json?v=2026120302').then(r=>r.json()).then(j=>TD=j).catch(()=>{tdLoading=null;return null}));
+const loadTM=()=>tmLoading||(tmLoading=fetch('baro-talents-mods.json?v=2026120302').then(r=>r.json()).then(j=>TM=j).catch(()=>{tmLoading=null;return null}));
 const TA=()=>mode==='mod'&&TM?TM:TD;
 const lc=k=>String(k).toLowerCase();
 const hasT=(c,k)=>c.talents.some(x=>lc(x)===lc(k));
