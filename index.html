@@ -391,7 +391,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <li><b>Sicherung zuerst.</b> Der Editor ändert dein Original nie, er erzeugt neue Dateien. Eine Kopie vom Save-Ordner schadet trotzdem nicht.</li>
 <li><b>Spiel vorher schließen</b> bzw. die Kampagne verlassen, sonst überschreibt Barotrauma deine Änderungen.</li>
 <li><b>Talente</b> aus dem Editor wirken dauerhaft. Einmalige Belohnungen beim Freischalten (Gegenstände, Bonus-EP) gibt es dabei aber eventuell nicht. Wer ganz sicher gehen will, gibt nur Talentpunkte und wählt im Spiel.</li>
-<li><b>Mods</b> bleiben unangetastet. Mod-Talente und Mod-Fraktionen werden angezeigt und lassen sich mitbearbeiten.</li>
+<li><b>Mods</b> bleiben unangetastet. Mod-Talente und Mod-Fraktionen werden angezeigt und lassen sich mitbearbeiten. Mit „Talentauswahl: Mit Mods“ bekommst du die Talentbäume unserer Modliste (Baroverhaul, Husk, Acolyte, Diver, JobsExtended …). Der Editor stellt das automatisch ein, wenn dein Spielstand diese Mods nutzt.</li>
 <li><b>Status: neu.</b> Getestet mit Version 1.15.34.1. Bitte zuerst mit einem unwichtigen Spielstand ausprobieren.</li>
 </ul>
 </div>
@@ -409,7 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 <div class="card locked" id="beCrewCard" style="grid-column:1/-1">
 <h3><span>4</span>Crew</h3>
-<div class="tools"><button class="btn" id="beAllSkills">Alle Skills der ganzen Crew auf 100</button><label class="hint bchk"><input type="checkbox" id="beAutoPts" checked> Talentpunkte automatisch ausgleichen</label></div>
+<div class="tools"><button class="btn" id="beAllSkills">Alle Skills der ganzen Crew auf 100</button><label class="hint bchk"><input type="checkbox" id="beAutoPts" checked> Talentpunkte automatisch ausgleichen</label><label class="hint" for="beMode">Talentauswahl</label><select id="beMode" style="width:auto"><option value="van">Grundspiel</option><option value="mod">Mit Mods (Modlist_26)</option></select></div>
 <p class="hint">Mit dem Haken bekommt ein Charakter für jedes Talent, das du hier hinzufügst, einen zusätzlichen Talentpunkt. So bleiben seine freien Punkte gleich und er kann im Spiel weiter normal Talente wählen.</p>
 <div id="beCrew" class="bcrew"></div>
 </div>

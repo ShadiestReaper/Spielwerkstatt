@@ -1,8 +1,12 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let TD=null,tdLoading=null;
+let TD=null,TM=null,tdLoading=null,tmLoading=null,mode='van';
 const loadTD=()=>tdLoading||(tdLoading=fetch('baro-talents.json').then(r=>r.json()).then(j=>TD=j).catch(()=>{tdLoading=null;return null}));
+const loadTM=()=>tmLoading||(tmLoading=fetch('baro-talents-mods.json').then(r=>r.json()).then(j=>TM=j).catch(()=>{tmLoading=null;return null}));
+const TA=()=>mode==='mod'&&TM?TM:TD;
+const lc=k=>String(k).toLowerCase();
+const hasT=(c,k)=>c.talents.some(x=>lc(x)===lc(k));
 window.baroEdLoad=loadTD;
 
 /* ---------- Dateiformat ---------- */
@@ -46,14 +50,14 @@ const ENUMS={WorldHostility:[['Low','Niedrig'],['Medium','Mittel'],['High','Hoch
 const SRC_LBL={sp:'Crew',bot:'Bot',player:'Spieler'};
 const facName=k=>TD&&TD.factions[k]||k;
 const skName=k=>TD&&TD.skills[k]||k;
-const tal=k=>TD&&(TD.talents[k]||TD.talents[k.toLowerCase()]);
+const tal=k=>{const a=TA(),b=a===TD?TM:TD;for(const d of [a,b])if(d){const t=d.talents[k]||d.talents[lc(k)];if(t)return t}return null};
 const talName=k=>{const t=tal(k);return t?t.n:k};
 
 /* ---------- Laden ---------- */
 async function load(fileList){
  const msg=$('beLoadMsg');msg.className='msg';msg.textContent='Lese Spielstand …';
  try{
-  await loadTD();
+  await Promise.all([loadTD(),loadTM()]);
   const fs=[...fileList];const saveF=fs.find(f=>/\.save$/i.test(f.name)),cdF=fs.find(f=>/\.xml$/i.test(f.name));
   if(!saveF)throw new Error('Bitte die .save-Datei auswählen (bei Mehrspieler zusammen mit der CharacterData.xml).');
   const files=unpack(await gunzip(new Uint8Array(await saveF.arrayBuffer())));
@@ -77,6 +81,7 @@ async function load(fileList){
    if(cd)kids(cd.documentElement,'CharacterCampaignData').forEach(d=>{const c=kid(d,'Character');if(c)add(c,'player',kid(d,'Wallet'),d.getAttribute('name'))});}
   else kids(kid(camp,'crew'),'Character').forEach(c=>add(c,'sp'));
   S.chars.forEach(c=>c.orig=c.talents.slice());
+  {const pk0=(root.getAttribute('selectedcontentpackagenames')||'').split('|').filter(Boolean);mode=TM&&pk0.some(n=>/baroverhaul|jobsextended|acolyte|diver job|husk job|abnormalities/i.test(n))?'mod':'van';$('beMode').value=mode;$('beMode').querySelector('[value=mod]').disabled=!TM}
   render();
   lock(false);
   $('beName').value=base+' bearbeitet';
@@ -116,7 +121,7 @@ function render(){
  renderCrew();
 }
 function jobId(c){return c.job?(c.job.getAttribute('identifier')||'').toLowerCase():''}
-function jobName(c){const j=jobId(c);const t=TD&&TD.jobs.find(x=>x.id===j);return t?t.n:(c.job&&c.job.getAttribute('name'))||j||'?'}
+function jobName(c){const j=jobId(c);const t=(TA()&&TA().jobs.find(x=>x.id===j))||(TD&&TD.jobs.find(x=>x.id===j))||(TM&&TM.jobs.find(x=>x.id===j));return t?t.n:(c.job&&c.job.getAttribute('name'))||j||'?'}
 function renderCrew(){
  const open=new Set([...document.querySelectorAll('.bch[open]')].map(d=>+d.dataset.i));
  $('beCrew').innerHTML=S.chars.length?S.chars.map((c,i)=>{
@@ -145,12 +150,15 @@ function chips(c,i){
 }
 function renderPick(i){
  const c=S.chars[i],box=$('beP'+i);
- if(!TD){box.innerHTML='<p class="hint">Talentliste konnte nicht geladen werden. Talente lassen sich unten per ID hinzufügen.</p>'+idRow(i);return}
- const sel=box.dataset.job||jobId(c)||TD.jobs[0].id;
- const job=TD.jobs.find(j=>j.id===sel);
- const opts=TD.jobs.map(j=>`<option value="${j.id}"${j.id===sel?' selected':''}>${esc(j.n)}${j.id===jobId(c)?' (eigener Beruf)':''}</option>`).join('');
- box.innerHTML=`<div class="tools"><label class="hint" for="beJ${i}">Talentbaum</label><select id="beJ${i}" data-act="job" data-i="${i}">${opts}</select></div>`+
-  (job?job.trees.map(t=>`<div class="btree${t.type==='primary'?'':' bspec'}"><h5>${esc(t.n)}<small>${t.type==='primary'?'Grundbaum':'Spezialisierung, von links nach rechts'}</small></h5><div class="btiers">${t.tiers.map(ti=>`<div class="btier">${ti.map(k=>{const on=c.talents.includes(k);const d=tal(k);return `<button class="btn-t" data-act="tog" data-i="${i}" data-k="${esc(k)}" aria-pressed="${on}"><b>${esc(d?d.n:k)}</b>${d&&d.d?`<small>${esc(d.d)}</small>`:''}</button>`}).join('')}</div>`).join('')}</div></div>`).join(''):'<p class="hint">Für diesen Beruf gibt es keine Talentliste, z. B. bei Mod-Berufen. Talente per ID hinzufügen.</p>')+idRow(i);
+ const D=TA();
+ if(!D){box.innerHTML='<p class="hint">Talentliste konnte nicht geladen werden. Talente lassen sich unten per ID hinzufügen.</p>'+idRow(i);return}
+ let sel=box.dataset.job||jobId(c);if(!D.jobs.some(j=>j.id===sel))sel=D.jobs.some(j=>j.id===jobId(c))?jobId(c):D.jobs[0].id;
+ const job=D.jobs.find(j=>j.id===sel);
+ const opts=D.jobs.map(j=>`<option value="${j.id}"${j.id===sel?' selected':''}>${esc(j.n)}${j.id===jobId(c)?' (eigener Beruf)':''}${j.m&&D===TM&&!['captain','engineer','mechanic','securityofficer','medicaldoctor','assistant'].includes(j.id)?' · '+esc(j.m):''}</option>`).join('');
+ const trs=job?job.trees:[];const tsel=trs.some(t=>t.id===box.dataset.tree)?box.dataset.tree:'';
+ const tops=trs.length>4?`<label class="hint" for="beTr${i}">Baum</label><select id="beTr${i}" data-act="tree" data-i="${i}"><option value="">Alle ${trs.length} Bäume</option>${trs.map(t=>`<option value="${esc(t.id)}"${t.id===tsel?' selected':''}>${esc(t.n)}</option>`).join('')}</select>`:'';
+ box.innerHTML=`<div class="tools"><label class="hint" for="beJ${i}">Beruf</label><select id="beJ${i}" data-act="job" data-i="${i}">${opts}</select>${tops}</div>`+
+  (job?trs.filter(t=>!tsel||t.id===tsel).map(t=>`<div class="btree${t.type==='primary'?'':' bspec'}"><h5>${esc(t.n)}<small>${t.type==='primary'?'Grundbaum':'Spezialisierung, von links nach rechts'}</small></h5><div class="btiers">${t.tiers.map(ti=>`<div class="btier">${ti.map(k=>{const on=hasT(c,k);const d=tal(k);return `<button class="btn-t" data-act="tog" data-i="${i}" data-k="${esc(k)}" aria-pressed="${on}"><b>${esc(d?d.n:k)}</b>${d&&d.d?`<small>${esc(d.d)}</small>`:''}</button>`}).join('')}</div>`).join('')}</div></div>`).join(''):'<p class="hint">Für diesen Beruf gibt es keine Talentliste, z. B. bei Mod-Berufen. Talente per ID hinzufügen.</p>')+idRow(i);
 }
 const idRow=i=>`<div class="tools"><input type="text" id="beID${i}" placeholder="Talent-ID, z. B. aus einer Mod" aria-label="Talent-ID" style="flex:1 1 220px"><button class="btn" data-act="addid" data-i="${i}">Per ID hinzufügen</button></div>`;
 function setTalents(i,next){
@@ -167,10 +175,11 @@ $('beCrew').addEventListener('click',e=>{
  if(act==='sk100')document.querySelectorAll(`.beSk[data-i="${i}"]`).forEach(x=>{if(+x.value<100)x.value=100});
  else if(act==='pick'){const box=$('beP'+i),on=box.hidden;box.hidden=!on;b.setAttribute('aria-expanded',on);if(on)renderPick(i)}
  else if(act==='rm'){const n=c.talents.slice();n.splice(+b.dataset.x,1);setTalents(i,n)}
- else if(act==='tog'){const k=b.dataset.k;setTalents(i,c.talents.includes(k)?c.talents.filter(x=>x!==k):[...c.talents,k])}
- else if(act==='addid'){const inp=$('beID'+i),k=inp.value.trim();if(k&&!c.talents.includes(k))setTalents(i,[...c.talents,k]);inp.value=''}
+ else if(act==='tog'){const k=b.dataset.k;setTalents(i,hasT(c,k)?c.talents.filter(x=>lc(x)!==lc(k)):[...c.talents,k])}
+ else if(act==='addid'){const inp=$('beID'+i),k=inp.value.trim();if(k&&!hasT(c,k))setTalents(i,[...c.talents,k]);inp.value=''}
 });
-$('beCrew').addEventListener('change',e=>{const s=e.target;if(s.dataset.act==='job'){const i=+s.dataset.i;$('beP'+i).dataset.job=s.value;renderPick(i)}});
+$('beCrew').addEventListener('change',e=>{const s=e.target;const i=+s.dataset.i;if(s.dataset.act==='job'){$('beP'+i).dataset.job=s.value;$('beP'+i).dataset.tree='';renderPick(i)}if(s.dataset.act==='tree'){$('beP'+i).dataset.tree=s.value;renderPick(i)}});
+$('beMode').addEventListener('change',e=>{mode=e.target.value;if(!S)return;renderCrew()});
 $('beCrew').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('beID')){e.preventDefault();document.querySelector(`[data-act="addid"][data-i="${e.target.id.slice(4)}"]`).click()}});
 $('beAllSkills').onclick=()=>document.querySelectorAll('.beSk').forEach(x=>{if(+x.value<100)x.value=100});
 
